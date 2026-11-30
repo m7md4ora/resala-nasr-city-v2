@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://m7md4ora.github.io/resala-nasr-city-v2/sitemap.xml

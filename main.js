@@ -1,0 +1,93 @@
+/* قوافل طبية رسالة – فرع مدينة نصر | motion & interactions */
+(function(){
+"use strict";
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* header shadow */
+var hdr=document.querySelector('header.site');
+if(hdr){var onS=function(){hdr.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onS,{passive:true});onS();}
+
+/* mobile menu */
+var mm=document.querySelector('.m-menu');
+function mmOpen(o){if(!mm)return;mm.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-menu]');if(b){mmOpen(b.getAttribute('data-menu')==='open');}
+  if(mm&&mm.classList.contains('open')&&e.target.classList.contains('scrim'))mmOpen(false);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){mmOpen(false);lbClose();}});
+
+/* reveal on scroll */
+var rv=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window&&!reduced){
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  rv.forEach(function(el){io.observe(el)});
+}else{rv.forEach(function(el){el.classList.add('in')});}
+
+/* count-up */
+function cnum(el){
+  var t=parseFloat(el.getAttribute('data-count')),dec=el.getAttribute('data-dec')|0,suf=el.getAttribute('data-suf')||'',dur=1400,st=null;
+  function fmt(v){return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;}
+  if(reduced){el.textContent=fmt(t);return;}
+  function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/dur,1),e=1-Math.pow(1-p,3);el.textContent=fmt(t*e);if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+var cu=document.querySelectorAll('[data-count]');
+if('IntersectionObserver' in window){
+  var io2=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){cnum(x.target);io2.unobserve(x.target);}});},{threshold:.4});
+  cu.forEach(function(el){io2.observe(el)});
+}else{cu.forEach(cnum);}
+
+/* bars animate */
+var fills=document.querySelectorAll('.hbar .fill,.bar i[data-h]');
+if('IntersectionObserver' in window){
+  var io3=new IntersectionObserver(function(en){en.forEach(function(x){
+    var el=x.target;
+    if(el.hasAttribute('data-w'))el.style.width=el.getAttribute('data-w')+'%';
+    if(el.hasAttribute('data-h'))el.style.height=el.getAttribute('data-h')+'%';
+    io3.unobserve(el);});},{threshold:.3});
+  fills.forEach(function(el){if(!reduced){io3.observe(el);}else{if(el.hasAttribute('data-w'))el.style.width=el.getAttribute('data-w')+'%';if(el.hasAttribute('data-h'))el.style.height=el.getAttribute('data-h')+'%';}});
+}
+
+/* filter chips (news/gallery) */
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-filter]');if(!c)return;
+  var g=c.getAttribute('data-group'),v=c.getAttribute('data-filter');
+  document.querySelectorAll('[data-group="'+g+'"] [data-filter]').forEach(function(x){x.classList.toggle('on',x===c)});
+  document.querySelectorAll('[data-cat-group="'+g+'"] [data-cat]').forEach(function(it){
+    var show=(v==='all'||it.getAttribute('data-cat')===v);
+    it.classList.toggle('hide',!show);
+  });
+});
+
+/* lightbox */
+var lb=document.querySelector('.lightbox');
+function lbClose(){if(lb){lb.classList.remove('open');document.body.style.overflow='';}}
+document.addEventListener('click',function(e){
+  var g=e.target.closest('.gal-i');if(!g||!lb)return;
+  var cap=g.getAttribute('data-cap')||'';
+  var ph=g.querySelector('.ph');
+  var big=lb.querySelector('.lb-in .ph');
+  big.className='ph '+ (ph?ph.className.replace('ph','').trim():'');
+  big.innerHTML=ph?ph.innerHTML:'';
+  lb.querySelector('.lb-cap span').textContent=cap;
+  lb.classList.add('open');document.body.style.overflow='hidden';
+});
+if(lb){lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.lb-x'))lbClose();});}
+
+/* amount picker */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('.amt');if(!a)return;
+  document.querySelectorAll('.amt').forEach(function(x){x.classList.remove('on')});
+  a.classList.add('on');
+  var sel=document.querySelector('select[name="type"]');
+  if(sel&&a.getAttribute('data-val'))sel.value=a.getAttribute('data-val');
+});
+
+/* demo forms */
+document.addEventListener('submit',function(e){
+  var f=e.target.closest('form[data-demo]');if(!f)return;
+  e.preventDefault();
+  var t=document.querySelector('.toast');
+  if(t){t.textContent='نموذج تجريبي للعرض فقط — لم يتم إرسال أي بيانات';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3600);}
+});
+})();
