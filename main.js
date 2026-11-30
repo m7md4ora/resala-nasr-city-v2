@@ -51,7 +51,8 @@ if('IntersectionObserver' in window){
 /* filter chips (news/gallery) */
 document.addEventListener('click',function(e){
   var c=e.target.closest('[data-filter]');if(!c)return;
-  var g=c.getAttribute('data-group'),v=c.getAttribute('data-filter');
+  var bar=c.closest('[data-group]');if(!bar)return;
+  var g=bar.getAttribute('data-group'),v=c.getAttribute('data-filter');
   document.querySelectorAll('[data-group="'+g+'"] [data-filter]').forEach(function(x){x.classList.toggle('on',x===c)});
   document.querySelectorAll('[data-cat-group="'+g+'"] [data-cat]').forEach(function(it){
     var show=(v==='all'||it.getAttribute('data-cat')===v);
