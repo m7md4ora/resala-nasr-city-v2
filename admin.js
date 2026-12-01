@@ -3,7 +3,7 @@
    طالما ENDPOINT فاضي: اللوحة في وضع «قيد التفعيل» — كل شيء يعمل عدا الإرسال. */
 (function(){
 'use strict';
-var ENDPOINT=''; /* TODO: paste the deployed Apps Script /exec URL here */
+var ENDPOINT='https://script.google.com/macros/s/AKfycbxTuV9fY9mkXFmAM6gTj8IoPu9KHFCWhIkaM1mO-_u6VokSHYw4E2xgHTNQPvtrZB68/exec';
 var PHOTO_MAX=2048, PHOTO_Q=0.9, MAX_PHOTOS=8;
 var PASS_KEY='rnc-admin-pass';
 
