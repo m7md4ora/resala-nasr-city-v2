@@ -18,7 +18,7 @@ def hero():
       </div>
       <div class="trust">
         <span class="avatars"><i>أ</i><i>م</i><i>س</i><i>+</i></span>
-        <span>%s — شعارنا مع كل قافلة.</span>
+        <span><b class="hand">%s</b> — شعارنا مع كل قافلة.</span>
       </div>
     </div>
     <div class="h-media rv in">

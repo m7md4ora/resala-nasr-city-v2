@@ -11,6 +11,7 @@ RIBBON = "نسخة تجريبية للعرض: كل الأرقام والأسما
 
 NAV = [
     ("index.html", "الرئيسية", "home"),
+    ("convoys.html", "قوافلنا", "convoys"),
     ("volunteer.html", "تطوّع معنا", "volunteer"),
     ("donate.html", "تبرع", "donate"),
     ("partners.html", "شراكات", "partners"),
@@ -81,7 +82,7 @@ def head(title, desc, path, jsonld=""):
 <link rel="icon" type="image/png" href="icon-512.png" sizes="512x512">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=39">
+<link rel="stylesheet" href="styles.css?v=40">
 %s
 </head>
 <body>
@@ -137,6 +138,7 @@ def footer(active=""):
     <div>
       <p class="f-title">روابط سريعة</p>
       <ul>
+        <li><a href="convoys.html">قوافلنا القادمة</a></li>
         <li><a href="volunteer.html">تطوّع معنا</a></li>
         <li><a href="donate.html">تبرع</a></li>
         <li><a href="partners.html">شراكات</a></li>
@@ -176,6 +178,7 @@ def footer(active=""):
 </div>
 %s
 <script src="main.js?v=39" defer></script>
+<script src="sheet-convoys.js?v=40" defer></script>
 </body>
 </html>""" % (SLOGAN, I["fb"], I["ig"], I["yt"], I["tt"], I["pin"], I["phone"], I["mail"], ("" if active == "volunteer" else '<a class="fab" href="volunteer.html" aria-label="تطوع معانا">' + I["heart"] + '<span>تطوع معانا</span></a>'))
 
@@ -186,7 +189,7 @@ def page(title, desc, path, active, main, jsonld=""):
 
 VARIANTS = {
     "عن الفرع": ("pv-about", "org"), "أرقامنا": ("pv-impact", "org"), "أخبارنا": ("pv-news", "doc"),
-    "معرض الصور": ("pv-gallery", "media"), "شراكات": ("pv-dark", "users"),
+    "القوافل": ("pv-news", "truck"), "معرض الصور": ("pv-gallery", "media"), "شراكات": ("pv-dark", "users"),
     "تطوّع معنا": ("pv-blue", "heart"), "تبرع": ("pv-dark", "hand"),
 }
 

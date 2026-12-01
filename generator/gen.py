@@ -3,11 +3,12 @@
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import page, BASE, SITE_NAME, SLOGAN, I, p_hero
-import pg_home, pg_home2, pg_about, pg_impact, pg_news, pg_gallery, pg_partners, pg_volunteer, pg_donate
+import pg_home, pg_home2, pg_about, pg_impact, pg_news, pg_gallery, pg_partners, pg_volunteer, pg_donate, pg_convoys
 
 OUT = os.environ.get("OUT_DIR", "/tmp/rnc-new")
 
-HOME_MAIN = (pg_home.hero() + pg_home.stats_band() + pg_home.audience()
+HOME_NEXT = '<section class="cv-home" id="cv-home" hidden><div class="container"><div id="cv-next-home" class="cv-next"></div></div></section>'
+HOME_MAIN = (pg_home.hero() + HOME_NEXT + pg_home.stats_band() + pg_home.audience()
              + pg_home.about_teaser() + pg_home.services() + pg_home2.convoys()
              + pg_home2.nc_band() + pg_home2.news() + pg_home2.gallery()
              + pg_home2.stories() + pg_home2.join())
@@ -33,6 +34,8 @@ HASH_REDIRECT = """<script>
 PAGES = {
     "index.html": ("الرئيسية", "قوافل طبية رسالة – فرع مدينة نصر: رعاية طبية وتوعية صحية مجانية عبر شباب متطوع. إيد في إيد لإنقاذ حياة مريض.", "", "home",
                    HASH_REDIRECT + HOME_MAIN, JSONLD),
+    "convoys.html": ("قوافلنا", "مواعيد القوافل الطبية القادمة لفرع مدينة نصر وأماكنها وكيف تتم القافلة (بيانات تجريبية).", "convoys.html", "convoys", pg_convoys.list_main(), ""),
+    "convoy.html": ("تفاصيل القافلة", "تفاصيل قافلة طبية: الموعد والمكان والخدمات والبرنامج والتسجيل.", "convoy.html", "convoys", pg_convoys.detail_main(), ""),
     "about.html": ("عن الفرع", "تعرف على قصة فرع مدينة نصر ورؤيته ورسالته ولجانه الست وطرق التواصل.", "about.html", "about", pg_about.render(), ""),
     "impact.html": ("أرقامنا", "لوحة أثر فرع مدينة نصر: قوافل ومستفيدون وكشوف وساعات تطوع وتقارير سنوية (بيانات تجريبية).", "impact.html", "impact", pg_impact.render(), ""),
     "news.html": ("أخبارنا", "أحدث قوافل وفعاليات مشروعات غيث وغراس وجوار في فرع مدينة نصر.", "news.html", "news", pg_news.render(), ""),
@@ -100,7 +103,7 @@ def main():
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE)
     urls = "".join("  <url><loc>%s%s</loc></url>\n" % (BASE, p) for p in
-                   ["", "about.html", "impact.html", "news.html", "gallery.html", "partners.html", "volunteer.html", "donate.html"])
+                   ["", "convoys.html", "about.html", "impact.html", "news.html", "gallery.html", "partners.html", "volunteer.html", "donate.html"])
     with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
     print("sitemap/robots/404/favicon done. BASE =", BASE)
