@@ -22,6 +22,7 @@
 <link rel="preload" href="cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
 <link rel="stylesheet" href="styles.css?v=51">
+  <link rel="stylesheet" href="globe.css?v=1">
 
 </head>
 <body>
@@ -58,7 +59,7 @@
     <div class="art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h4"/></svg></div>
   </div>
 </section><section><div class="container">
-  <div class="s-head center rv"><div><span class="kick">سنة بسنة</span><h2>إحصائيات قوافل طبية مدينة نصر</h2><p>اسحب العجلة أو استخدم الأسهم للتنقل بين السنين.</p></div></div>
+  <div class="s-head center rv"><div><span class="kick">سنة بسنة</span><h2>إحصائيات قوافل طبية مدينة نصر</h2><p>اسحب العجلة أو استخدم الأسهم للتنقل بين السنين.</p><p style="margin-top:10px"><button type="button" class="gl-nav-btn" onclick="openGlobe()">الأماكن اللي وصلنالها 🌍</button></p></div></div>
   <div class="wheel-wrap" id="yr-wheel" tabindex="0" role="group" aria-label="اختيار السنة">
     <div class="wheel">
       <svg id="w-svg" viewBox="0 0 400 210" aria-hidden="true">
@@ -184,6 +185,8 @@
 </div>
 <a class="fab" href="volunteer.html" aria-label="تطوع معانا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg><span>تطوع معانا</span></a>
 <script src="main.js?v=47" defer></script>
+  <script src="places.js?v=1" defer></script>
+  <script src="globe.js?v=1" defer></script>
 <script src="sheet-convoys.js?v=41" defer></script>
 <script src="sheet-settings.js?v=1" defer></script>
 <script src="sheet-impact.js?v=47" defer></script>
