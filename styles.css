@@ -665,3 +665,5 @@ footer.site::before{background:linear-gradient(90deg,var(--red) 0 24%,var(--blue
 /* QA round: hero DEMO badge sits on the flat top edge, above decorative shapes */
 .hero .h-media .ph{isolation:isolate}
 .hero .h-media .ph .demo-tag{top:16px;right:auto;left:42%;transform:translateX(-50%);z-index:20}
+.hero .h-media .h-sub .ph .demo-tag{left:auto;right:10px;top:10px;transform:none;white-space:nowrap}
+.hero .h-media .main .ph .demo-tag{white-space:nowrap}
