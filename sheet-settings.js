@@ -74,6 +74,7 @@
       else if (k === 'email') { if (/^[^\s@<>"\']+@[^\s@<>"\']+$/.test(v)) { a = document.createElement('a'); a.href = 'mailto:' + v; a.textContent = v; } }
       else if (k === 'address') { el.textContent = v; return; }
       else if (okUrl(v)) { a = document.createElement('a'); a.href = v; a.target = '_blank'; a.rel = 'noopener'; a.textContent = v; }
+      else { el.textContent = v; return; }
       if (a) { el.textContent = ''; el.appendChild(a); }
     });
     if (social) {

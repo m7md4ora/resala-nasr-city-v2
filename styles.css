@@ -1157,3 +1157,6 @@ html{overflow-x:clip}
 .dark .tg-st{background:var(--card);border-color:var(--border)}
 .dark .tg-st .v{color:var(--foreground)}
 @media(max-width:560px){.tgt-card .tg-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* stat plain-language notes (storytelling brief) */
+.stat .note{color:var(--muted-t);font-size:.74rem;font-weight:600;line-height:1.75;margin-top:.5rem}
