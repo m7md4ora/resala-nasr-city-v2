@@ -5,9 +5,12 @@
   'use strict';
   var ov = null, built = false, renderer = null, scene = null, camera = null, raf = 0;
   var globeGroup = null, pointsGroup = null, raycaster = null, pointer = null;
-  var markers = [], introT = 0, reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var targetZ = 6.0, fullZ = 3.4, egyptZ = 2.4, focused = false, focusedIdx = -1, dragging = false, idleT = 0, rotYT = 0, rotXT = 0.35, introPhase = 0;
+  var markers = [], arcs = [], rings = [], arcMovers = [], labelEls = [];
+  var introT = 0, reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targetZ = 6.0, fullZ = 3.4, egyptZ = 2.4, focused = false, focusedIdx = -1, dragging = false, idleT = 0, rotYT = 0, rotXT = 0.35;
+  var hidden = false;
   var TEX = 'https://unpkg.com/three-globe@2.31.1/example/img/';
+  var _v1, _v2;
 
   function loadScript(src, cb) {
     var s = document.createElement('script');
@@ -30,7 +33,7 @@
         '<button class="gl-close" type="button" aria-label="إغلاق">✕</button>' +
       '</div>' +
       '<button class="gl-skip" type="button">تخطي المقدمة</button>' +
-      '<div class="gl-stage"></div>' +
+      '<div class="gl-stage"><div class="gl-labels"></div></div>' +
       '<div class="gl-chips" role="group" aria-label="المحافظات"></div>' +
       '<div class="gl-card"><h3></h3><p class="gl-c1"></p><p class="gl-c2"></p><p class="gl-c3"></p><button class="gl-back" type="button">عودة للعرض العام</button></div>' +
       '<div class="gl-fallback"><h3>' + (meta.title || '') + '</h3><p>' + (meta.subtitle || '') + '</p><ul></ul><p style="color:#8fb8d8;font-size:12px">الأرقام التفصيلية: ' + (meta.pending || 'قيد التحديث') + '</p></div>';
@@ -39,6 +42,10 @@
     ov.querySelector('.gl-back').addEventListener('click', resetView);
     ov.querySelector('.gl-skip').addEventListener('click', function () { introT = 999; });
     document.addEventListener('keydown', onKey);
+    document.addEventListener('visibilitychange', function () {
+      hidden = document.hidden;
+      if (!hidden && renderer && !raf) animate();
+    });
     var fb = ov.querySelector('.gl-fallback ul');
     var chips = ov.querySelector('.gl-chips');
     (window.GLOBE_PLACES || []).forEach(function (p, i) {
@@ -47,6 +54,12 @@
       ch.type = 'button'; ch.className = 'gl-chip'; ch.textContent = p.gov;
       ch.addEventListener('click', function () { focusPlace(i); });
       chips.appendChild(ch);
+      var lb = document.createElement('div');
+      lb.className = 'gl-label';
+      lb.textContent = p.gov;
+      lb.style.display = 'none';
+      ov.querySelector('.gl-labels').appendChild(lb);
+      labelEls.push(lb);
     });
   }
 
@@ -94,7 +107,7 @@
     if (!webglOK()) { showFallback(); return; }
     if (!renderer) {
       loadScript('https://unpkg.com/three@0.160.0/build/three.min.js', function () { init(); });
-    }
+    } else if (!raf) animate();
   }
 
   function close() {
@@ -111,8 +124,9 @@
   function init() {
     var stage = ov.querySelector('.gl-stage');
     var W = stage.clientWidth, H = stage.clientHeight;
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    _v1 = new THREE.Vector3(); _v2 = new THREE.Vector3();
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, W < 600 ? 1.5 : 2));
     renderer.setSize(W, H);
     stage.appendChild(renderer.domElement);
     scene = new THREE.Scene();
@@ -131,12 +145,12 @@
     loader.load(TEX + 'earth-topology.png', function (t) { mat.bumpMap = t; mat.bumpScale = 0.05; mat.needsUpdate = true; });
     globeGroup.add(new THREE.Mesh(geo, mat));
 
-    /* هالة جوية */
+    /* هالة جوية رفيعة */
     var atm = new THREE.Mesh(
-      new THREE.SphereGeometry(1.06, 64, 64),
+      new THREE.SphereGeometry(1.05, 64, 64),
       new THREE.ShaderMaterial({
         vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-        fragmentShader: 'varying vec3 vN; void main(){ float i = pow(0.62 - dot(vN, vec3(0,0,1.0)), 2.0); gl_FragColor = vec4(0.35,0.72,1.0,1.0) * i; }',
+        fragmentShader: 'varying vec3 vN; void main(){ float i = pow(0.66 - dot(vN, vec3(0,0,1.0)), 2.4); gl_FragColor = vec4(0.0,0.55,0.75,1.0) * i * 0.8; }',
         blending: THREE.AdditiveBlending, side: THREE.BackSide, transparent: true, depthWrite: false
       })
     );
@@ -155,8 +169,15 @@
     scene.add(new THREE.AmbientLight(0x8fa8c8, 0.9));
     var sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(5, 2, 4); scene.add(sun);
 
-    /* نقاط المحافظات */
+    /* نقاط المحافظات + حلقات نابضة + أقواس من القاهرة */
     pointsGroup = new THREE.Group(); globeGroup.add(pointsGroup);
+    var cairoLat = 28.5 + (30.04 - 28.5) * 3.0, cairoLng = 31.3 + (31.24 - 31.3) * 3.0;
+    var cairoPos = llToV3(cairoLat, cairoLng, 1.01);
+    var arcMat = new THREE.LineBasicMaterial({ color: 0x008cc0, transparent: true, opacity: 0.5 });
+    var moverGeo = new THREE.SphereGeometry(0.008, 8, 8);
+    var moverMat = new THREE.MeshBasicMaterial({ color: 0x7ec4ff });
+    var ringGeo = new THREE.RingGeometry(0.011, 0.015, 32);
+
     (window.GLOBE_PLACES || []).forEach(function (p, idx) {
       var g = new THREE.Group();
       var sLat = 28.5 + (p.lat - 28.5) * 3.0, sLng = 31.3 + (p.lng - 31.3) * 3.0;
@@ -165,29 +186,27 @@
       g.position.copy(pos);
       var dot = new THREE.Mesh(new THREE.SphereGeometry(0.007, 12, 12), new THREE.MeshBasicMaterial({ color: 0x9edcff }));
       g.add(dot);
-      var halo = new THREE.Mesh(new THREE.SphereGeometry(0.014, 12, 12), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.16 }));
-      g.add(halo);
-      var hit = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 8), new THREE.MeshBasicMaterial({ visible: false }));
+      var hit = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), new THREE.MeshBasicMaterial({ visible: false }));
       g.add(hit);
-      /* اسم المحافظة */
-      var cv = document.createElement('canvas'); cv.width = 256; cv.height = 80;
-      var cx = cv.getContext('2d');
-      cx.font = '700 46px Cairo, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-      var tw = cx.measureText(p.gov).width;
-      cx.fillStyle = 'rgba(6,17,34,.78)';
-      cx.beginPath();
-      if (cx.roundRect) cx.roundRect(128 - tw / 2 - 14, 14, tw + 28, 52, 26); else cx.rect(128 - tw / 2 - 14, 14, tw + 28, 52);
-      cx.fill();
-      cx.fillStyle = '#ffffff';
-      cx.fillText(p.gov, 128, 42);
-      var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: true }));
-      sp.scale.set(0.05, 0.0156, 1);
-      sp.position.set(0, 0.055, 0);
-      sp.material.opacity = 0;
-      g.add(sp);
-      g.userData = { idx: idx, gov: p.gov, halo: halo, label: sp };
+      /* حلقة نابضة */
+      var ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false }));
+      ring.lookAt(pos.clone().multiplyScalar(2));
+      g.add(ring);
+      g.userData = { idx: idx, gov: p.gov, ring: ring };
       g.visible = reduced;
-      pointsGroup.add(g); markers.push(g);
+      pointsGroup.add(g); markers.push(g); rings.push(ring);
+
+      /* قوس من القاهرة */
+      var mid = cairoPos.clone().add(pos).multiplyScalar(0.5).normalize()
+        .multiplyScalar(1 + cairoPos.distanceTo(pos) * 0.45);
+      var curve = new THREE.QuadraticBezierCurve3(cairoPos, mid, pos);
+      var line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(40)), arcMat);
+      line.visible = reduced;
+      pointsGroup.add(line); arcs.push(line);
+      var mv = new THREE.Mesh(moverGeo, moverMat);
+      mv.visible = false;
+      pointsGroup.add(mv);
+      arcMovers.push({ mesh: mv, curve: curve, t: idx * 0.17 });
     });
 
     /* وجه الكرة نحو مصر */
@@ -253,7 +272,6 @@
     card.classList.add('show');
     focused = true; focusedIdx = idx; introT = 999; idleT = 0;
     var g = markers[idx];
-    /* أسماء القرى الموثقة فقط (من تبويب الأماكن) */
     markers.forEach(function (m) {
       if (m.userData.vlabels) m.userData.vlabels.forEach(function (v) { v.visible = false; });
     });
@@ -293,7 +311,37 @@
     targetZ = egyptZ;
   }
 
+  function updateLabels() {
+    var stage = ov.querySelector('.gl-stage');
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var placed = [];
+    markers.forEach(function (g, i) {
+      var lb = labelEls[i];
+      g.getWorldPosition(_v1);
+      _v2.copy(camera.position).normalize();
+      var facing = _v1.clone().normalize().dot(_v2);
+      var zoomed = camera.position.z < 2.9;
+      if (facing < 0.08 || !zoomed) { lb.style.display = 'none'; return; }
+      _v1.project(camera);
+      var x = (_v1.x * 0.5 + 0.5) * W;
+      var y = (-_v1.y * 0.5 + 0.5) * H - 16;
+      /* منع التداخل: الأولوية للمحدد */
+      var w = lb.offsetWidth || 60, h = 20;
+      for (var k = 0; k < placed.length; k++) {
+        var r = placed[k];
+        if (Math.abs(x - r.x) < (w + r.w) / 2 + 6 && Math.abs(y - r.y) < h + 6) {
+          if (i !== focusedIdx) { lb.style.display = 'none'; return; }
+        }
+      }
+      lb.style.display = 'block';
+      lb.style.transform = 'translate(-50%,-100%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      lb.classList.toggle('sel', i === focusedIdx);
+      placed.push({ x: x, y: y, w: w });
+    });
+  }
+
   function animate() {
+    if (hidden) { raf = 0; return; }
     raf = requestAnimationFrame(animate);
     if (!renderer) return;
     if (introT < 999) {
@@ -301,7 +349,8 @@
       var t = Math.min(introT / 0.8, 1);
       targetZ = 6.0 - (6.0 - egyptZ) * t;
       markers.forEach(function (g, i) { g.visible = t > 0.1 + i * 0.08; });
-      if (t >= 1) { introT = 999; idleT = 0; }
+      arcs.forEach(function (a, i) { a.visible = t > 0.4 + i * 0.08; });
+      if (t >= 1) { introT = 999; idleT = 0; arcMovers.forEach(function (m) { m.mesh.visible = !reduced; }); }
     } else if (!reduced && !dragging && !focused) {
       idleT += 1;
       if (idleT > 120) rotYT += 0.0006;
@@ -316,15 +365,24 @@
       globeGroup.rotation.x = rotXT;
       camera.position.z = targetZ;
     }
-    var pulse = 0.1 + Math.abs(Math.sin(Date.now() * 0.003)) * 0.08;
-    markers.forEach(function (g) {
-      if (g.userData.halo) g.userData.halo.material.opacity = reduced ? 0.16 : pulse;
-      if (g.userData.label) {
-        var lo = (camera.position.z < 2.9) ? 1 : 0;
-        if (focused && focusedIdx !== g.userData.idx) lo = 0.35;
-        g.userData.label.material.opacity += (lo - g.userData.label.material.opacity) * 0.15;
-      }
+    /* نبض الحلقات + حركة أضواء الأقواس */
+    var now = Date.now();
+    markers.forEach(function (g, i) {
+      var ring = g.userData.ring;
+      if (!ring) return;
+      if (reduced) { ring.scale.set(1.3, 1.3, 1.3); ring.material.opacity = i === focusedIdx ? 0.7 : 0.25; return; }
+      var ph = ((now * 0.0012 + i * 0.35) % 1);
+      var s = 1 + ph * 1.8;
+      ring.scale.set(s, s, s);
+      ring.material.opacity = (i === focusedIdx ? 0.75 : 0.45) * (1 - ph);
+      ring.material.color.setHex(i === focusedIdx ? 0xe2224b : 0x22d3ee);
     });
+    arcMovers.forEach(function (m) {
+      if (!m.mesh.visible) return;
+      m.t = (m.t + 0.004) % 1;
+      m.mesh.position.copy(m.curve.getPoint(m.t));
+    });
+    updateLabels();
     renderer.render(scene, camera);
   }
 
