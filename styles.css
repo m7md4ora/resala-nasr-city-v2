@@ -687,4 +687,4 @@ footer.site :focus-visible,.join :focus-visible,.pv-dark :focus-visible,.nc-band
 
 @media(max-width:960px){.m-menu .panel{box-sizing:border-box;width:min(320px,84vw)}}
 
-@media(max-width:640px){.h-media .main .demo-tag{top:auto;bottom:40%;left:50%;right:auto;transform:translateX(-50%);z-index:3}}
+@media(max-width:640px){.hero .h-media .main .ph .demo-tag{top:74%;left:50%;right:auto;transform:translateX(-50%)}}
