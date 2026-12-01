@@ -1065,3 +1065,4 @@ header.site{width:min(1180px,94%)}
 @media(max-width:1200px){.brand .bt span{display:none}.brand .bt b{font-size:.95rem}}
 header.site{width:min(1240px,95%)}
 @media(max-width:1200px){.brand .bt{display:none}}
+html{overflow-x:clip}
