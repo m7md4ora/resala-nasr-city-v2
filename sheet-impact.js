@@ -77,6 +77,13 @@
     tName.textContent = t.name || 'قيد التحديث';
     tSub.textContent = t.desc || 'وصف التارجت قيد التحديث — يُنشر فور اعتماده من الفرع.';
     tChip.textContent = (t.benef ? t.benef + ' ' : '') + 'مستفيد في القوافل' + (t.benef ? '' : ' — قيد التحديث');
+    var rowsC = convoys.filter(function (c) { return c.year === t.year; });
+    var bEl = document.getElementById('tgs-benef');
+    bEl.textContent = t.benef || 'قيد التحديث';
+    bEl.classList.toggle('soon', !t.benef);
+    var cEl = document.getElementById('tgs-convoys');
+    cEl.textContent = rowsC.length ? String(rowsC.length) : 'قيد التحديث';
+    cEl.classList.toggle('soon', !rowsC.length);
     renderDetail();
   }
   function renderDetail() {

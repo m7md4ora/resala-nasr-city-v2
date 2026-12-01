@@ -1099,7 +1099,7 @@ html{overflow-x:clip}
 .polaroid{flex:0 0 220px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 11px 14px;box-shadow:0 10px 22px rgba(15,45,70,.16);position:relative;transform:rotate(var(--rot,0deg)) translateY(var(--dy,0px));transform-origin:50% -26px;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;cursor:pointer;text-align:center}
 .polaroid::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:#1c2733;box-shadow:0 1px 2px rgba(0,0,0,.35);z-index:2}
 .polaroid::after{content:"";position:absolute;top:-20px;left:50%;width:2px;height:14px;background:var(--line-2)}
-.polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;background:var(--off)}
+.polaroid img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;background:var(--off)}
 .polaroid b{display:block;color:#1c2733;font-size:.95rem;font-weight:800;margin-top:.7rem}
 .polaroid span{display:block;color:#6b7a89;font-size:.76rem;margin-top:.25rem}
 .dark .polaroid{background:#fff;border-color:#d8e0e8}
@@ -1147,3 +1147,13 @@ html{overflow-x:clip}
 .dark .wheel-sec::before{opacity:.35;background-image:radial-gradient(circle, rgba(140,200,230,.12) 1.2px, transparent 1.3px)}
 @keyframes wsec-drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,26px) scale(1.07)}}
 @media(prefers-reduced-motion:reduce){.wheel-sec::after{animation:none}}
+
+/* v53: mini per-year stats under the wheel card */
+.tgt-card .tg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0 1.1rem}
+.tg-st{background:var(--off);border:1px solid var(--line);border-radius:14px;padding:.7rem .5rem;text-align:center}
+.tg-st .v{font-weight:900;font-size:1.15rem;color:var(--blue-d)}
+.tg-st .v.soon{font-size:.8rem;opacity:.8}
+.tg-st .l{font-size:.7rem;opacity:.8;margin-top:.25rem;font-weight:700}
+.dark .tg-st{background:var(--card);border-color:var(--border)}
+.dark .tg-st .v{color:var(--foreground)}
+@media(max-width:560px){.tgt-card .tg-stats{grid-template-columns:repeat(2,1fr)}}

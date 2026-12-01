@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
-<link rel="stylesheet" href="styles.css?v=52">
+<link rel="stylesheet" href="styles.css?v=53">
   <link rel="stylesheet" href="globe.css?v=1">
 
 </head>
@@ -82,7 +82,13 @@
     <div class="tgt-card rv">
       <h3 id="tg-name">قيد التحديث</h3>
       <p class="t-sub" id="tg-sub"></p>
-      <span class="chip blue" id="tg-chip"></span><br>
+      <span class="chip blue" id="tg-chip"></span>
+      <div class="tg-stats" id="tg-stats">
+        <div class="tg-st"><div class="v" id="tgs-benef">—</div><div class="l">مستفيد في القوافل</div></div>
+        <div class="tg-st"><div class="v" id="tgs-convoys">—</div><div class="l">قافلة وكامب</div></div>
+        <div class="tg-st"><div class="v soon">قيد التحديث</div><div class="l">طبيب مشارك</div></div>
+        <div class="tg-st"><div class="v soon">قيد التحديث</div><div class="l">متطوع</div></div>
+      </div>
       <button class="btn btn-red" id="tg-btn" type="button">تفاصيل التارجت ←</button>
     </div>
   </div>

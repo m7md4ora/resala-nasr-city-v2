@@ -73,7 +73,7 @@
       c.setAttribute('aria-label', p.title + ' — عرض الصورة');
       var img = document.createElement('img');
       img.src = p.img; img.alt = p.alt || ''; img.loading = 'lazy';
-      img.width = 800; img.height = 1000; img.draggable = false;
+      img.draggable = false;
       c.appendChild(img);
       c.appendChild(el('b', '', p.title));
       c.appendChild(el('span', '', p.subtitle));
