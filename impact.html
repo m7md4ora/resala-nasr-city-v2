@@ -61,6 +61,7 @@
 </section><section><div class="container">
   <div class="s-head center rv"><div><span class="kick">سنة بسنة</span><h2>إحصائيات قوافل طبية مدينة نصر</h2><p>اسحب العجلة أو استخدم الأسهم للتنقل بين السنين.</p><p style="margin-top:10px"><button type="button" class="gl-nav-btn" onclick="openGlobe()">الأماكن اللي وصلنالها 🌍</button></p></div></div>
   <div class="wheel-wrap" id="yr-wheel" tabindex="0" role="group" aria-label="اختيار السنة">
+    <div class="wheel-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><span class="n1">3,175</span><span class="n2">4,015</span><span class="n3">26,444</span><span class="n4">14,866</span></div>
     <div class="wheel">
       <svg id="w-svg" viewBox="0 0 400 210" aria-hidden="true">
         <g id="w-ticks"></g>
@@ -122,7 +123,24 @@
       <p style="color:var(--muted-t);font-size:1rem;padding:2rem 0;text-align:center">البيانات قيد التحديث — ستُنشر فور توثيقها من كشوف القوافل.</p>
     </div>
   </div>
-  <style>@media(max-width:860px){#charts{grid-template-columns:1fr!important}}</style>
+  <style>
+@media(max-width:860px){#charts{grid-template-columns:1fr!important}}
+.wheel-wrap{position:relative;overflow:hidden;border-radius:24px}
+.wheel-wrap>*:not(.wheel-bg){position:relative;z-index:1}
+.wheel-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.wheel-bg i{position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(70px);opacity:.16}
+.wheel-bg .b1{background:var(--blue);top:-120px;inset-inline-start:-90px;animation:wbg-drift 16s ease-in-out infinite}
+.wheel-bg .b2{background:var(--cta);bottom:-140px;inset-inline-end:-90px;animation:wbg-drift 19s ease-in-out infinite reverse}
+.wheel-bg span{position:absolute;font-weight:900;white-space:nowrap;opacity:.055;color:var(--blue);font-size:clamp(56px,9vw,130px);animation:wbg-float 14s ease-in-out infinite}
+.wheel-bg .n1{top:6%;inset-inline-start:6%}
+.wheel-bg .n2{top:16%;inset-inline-end:8%;color:var(--cta);animation-duration:17s}
+.wheel-bg .n3{bottom:20%;inset-inline-start:10%;animation-duration:20s}
+.wheel-bg .n4{bottom:8%;inset-inline-end:6%;color:var(--cta);animation-duration:15s}
+@keyframes wbg-float{0%,100%{transform:translateY(14px) rotate(-4deg)}50%{transform:translateY(-20px) rotate(3deg)}}
+@keyframes wbg-drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(26px,18px) scale(1.08)}}
+[data-theme="dark"] .wheel-bg span{opacity:.08}
+@media (prefers-reduced-motion:reduce){.wheel-bg i,.wheel-bg span{animation:none!important}}
+</style>
 </section><section class="sec-alt">
   <div class="container">
     <div class="s-head center rv"><div><span class="kick">الشفافية</span><h2>التقارير السنوية</h2><p>ننشر أرقامنا وتقاريرنا للجميع.</p></div></div>
