@@ -770,3 +770,6 @@ footer.site :focus-visible,.join :focus-visible,.pv-dark :focus-visible,.nc-band
 .ev-strip{overflow:hidden}
 .cd-card .btn,.nc-act .btn{white-space:normal;text-align:center;justify-content:center}
 .cd-card .btn{width:100%;max-width:100%;box-sizing:border-box;min-width:0;padding-inline:1rem}
+
+/* P0: "قيد التحديث" number slots */
+.stat .num.soon,.big .num.soon{font-size:1.1rem;color:var(--muted-t);font-weight:800;display:flex;align-items:center;justify-content:center;min-height:2.6rem}
