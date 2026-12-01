@@ -1161,3 +1161,28 @@ html{overflow-x:clip}
 /* stat plain-language notes (storytelling brief) */
 .stat .note{color:var(--muted-t);font-size:.74rem;font-weight:600;line-height:1.75;margin-top:.5rem}
 .stats-card .stat .note{color:color-mix(in srgb,var(--on-primary) 72%,transparent)}
+
+/* home rotating news strip */
+.news-tick{padding:0 0 0;margin-top:-2.4rem;position:relative;z-index:6}
+.nt-box{background:var(--w);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh);display:flex;align-items:center;gap:.9rem;padding:.5rem 1rem;overflow:hidden}
+.nt-kick{flex:none;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;border-radius:999px;padding:.32rem .8rem}
+.nt-view{flex:1;min-width:0;position:relative;height:1.7rem}
+.nt-item{position:absolute;inset-inline-start:0;top:0;bottom:0;max-width:100%;display:flex;align-items:center;gap:.55rem;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:700;font-size:.9rem}
+.nt-item.on{opacity:1;visibility:visible}
+.nt-item .nt-t{overflow:hidden;text-overflow:ellipsis}
+.nt-item .nt-cat{flex:none;color:var(--blue);font-size:.74rem;font-weight:800}
+.nt-item .nt-date{flex:none;color:var(--muted-t);font-size:.74rem;font-weight:600}
+.nt-all{flex:none;color:var(--blue);font-weight:800;font-size:.82rem;white-space:nowrap}
+@media(max-width:640px){.nt-box{border-radius:18px;padding:.45rem .8rem}.nt-all{display:none}.nt-item{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){.nt-item{transition:none}}
+
+/* floating action pair, always visible */
+.fabx{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:14px;z-index:250;display:flex;gap:.55rem}
+.fabx a{height:48px;padding:0 1.05rem;border-radius:999px;display:inline-flex;align-items:center;gap:.45rem;font-weight:800;font-size:.9rem;box-shadow:0 12px 28px rgba(11,49,84,.28);transition:transform var(--t),background var(--t)}
+.fabx a:hover{transform:translateY(-2px)}
+.fabx .fx-r{background:var(--red);color:#fff}
+.fabx .fx-r:hover{background:var(--red-d)}
+.fabx .fx-b{background:var(--blue);color:#fff}
+.fabx .fx-b:hover{background:var(--blue-d)}
+.fabx svg{width:19px;height:19px;stroke:currentColor;flex:none}
+@media(max-width:640px){.fabx{bottom:calc(10px + env(safe-area-inset-bottom));inset-inline-start:10px}.fabx a{height:44px;font-size:.82rem;padding:0 .85rem}.copy{padding-bottom:4.6rem}}
