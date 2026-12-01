@@ -16,7 +16,7 @@
   --on-d:#C9DAEA;--on-d2:#93ABC3;    /* text on dark blue */
   --red-on-d:#FF9AA2;                /* accent word on dark blue */
   --sh:0 6px 24px rgba(11,49,84,.08);--sh-lg:0 18px 48px rgba(11,49,84,.13);
-  --r:18px;--r-sm:12px;--container:1180px;
+  --r:16px;--r-sm:12px;--container:1180px;
   --t:.28s cubic-bezier(.4,0,.2,1);
   --fw-h1:800;--fw-h2:800;--fw-h3:700;--fw-b:600;
 }
@@ -705,8 +705,8 @@ footer.site :focus-visible,.join :focus-visible,.pv-dark :focus-visible,.nc-band
 @media(min-width:961px){.conv.has-media{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.conv.has-media .thumb{aspect-ratio:4/3;align-self:start}.conv.has-media .body{align-self:stretch}}
 
 /* ===== round 5 preview: convoys (قوافلنا) ===== */
-@font-face{font-family:'Aref Ruqaa';src:url('aref-ruqaa.woff2') format('woff2');font-weight:700;font-display:swap}
-.hand,.join h2{font-family:'Aref Ruqaa','Cairo',serif;font-weight:700}
+
+.hand,.join h2{font-family:'Cairo',system-ui,sans-serif;font-weight:800}
 .ev-strip{background:var(--blue-d);color:var(--w)}
 .ev-in{display:flex;align-items:center;gap:.7rem;padding-block:.5rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .ev-in::-webkit-scrollbar{display:none}
