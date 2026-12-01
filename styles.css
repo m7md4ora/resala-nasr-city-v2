@@ -639,3 +639,9 @@ footer.site::before{background:linear-gradient(90deg,var(--red) 0 24%,var(--blue
 .big-g{grid-template-columns:repeat(3,minmax(0,1fr))}
 .big .num{overflow-wrap:anywhere}
 @media(max-width:720px){.big-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.big{padding:1.1rem .6rem}.big .num{font-size:1.6rem}}
+/* official logo (unmodified artwork, transparent background) */
+.brand .mark{width:auto;height:auto;border-radius:0;background:none;box-shadow:none}
+.brand .mark img{display:block;height:46px;width:auto}
+.f-brand .mark{width:auto;height:auto;background:var(--w);border-radius:16px;padding:.55rem .8rem;display:inline-block}
+.f-brand .mark img{display:block;height:74px;width:auto}
+@media(max-width:480px){.brand .bt span{display:none}.brand .mark img{height:42px}}
