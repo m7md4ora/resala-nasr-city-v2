@@ -1075,3 +1075,11 @@ html{overflow-x:clip}
 .p-hero.pv-blue .deco{background:radial-gradient(circle,color-mix(in srgb,var(--hero-accent) 14%,transparent),transparent 65%)}
 .p-hero.pv-dark{background:linear-gradient(180deg,#031c30 0%,#0a2237 100%)}
 .dark .p-hero.pv-dark{background:linear-gradient(180deg,#000f1c 0%,#071117 100%)}
+
+/* fix round 2: stats band, dark date badge, pv-dark hero text */
+.stats-card .stat{background:transparent;border:none;box-shadow:none;padding:.5rem .4rem}
+.stats-card .stat .si{background:color-mix(in srgb,var(--on-primary) 16%,transparent);color:var(--on-primary)}
+.dark .conv .date{background:rgba(13,26,35,.92);color:#ebf3f7}
+.p-hero.pv-dark h1,.p-hero.pv-dark .crumb,.p-hero.pv-dark .crumb a{color:#fff}
+.p-hero.pv-dark .crumb span{color:var(--on-d2)}
+.p-hero.pv-dark p.lead{color:var(--on-d);opacity:1}
