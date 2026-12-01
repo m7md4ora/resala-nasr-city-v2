@@ -657,3 +657,4 @@ footer.site::before{background:linear-gradient(90deg,var(--red) 0 24%,var(--blue
 .ph .demo-tag{z-index:6}
 /* QA round: floating button never covers interactive elements */
 .fab.away{opacity:0;visibility:hidden;pointer-events:none}
+.fab.away{transition:none;opacity:0;visibility:hidden;pointer-events:none}
