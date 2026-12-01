@@ -145,6 +145,8 @@ document.addEventListener('submit',function(e){
     var t=makeToggle();
     if(cta&&cta.parentNode===nav){nav.insertBefore(t,cta)}else{nav.appendChild(t)}
   }
+  var abar=document.querySelector('.adm-bar');
+  if(abar){abar.appendChild(makeToggle());}
   var panel=document.querySelector('.m-menu .panel');
   if(panel){
     var t2=makeToggle();

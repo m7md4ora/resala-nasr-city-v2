@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة النشر — قوافل طبية رسالة مدينة نصر</title>
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=51">
+<style>
+/* admin panel: app-like, mobile-first, uses site tokens */
+body{background:var(--muted-bg)}
+.adm{max-width:560px;margin:0 auto;padding:1rem 1rem 5rem;min-height:100vh}
+.adm-bar{display:flex;align-items:center;gap:.7rem;padding:.8rem .2rem 1.1rem}
+.adm-bar .mark{width:42px;height:42px;flex:none;border-radius:13px;background:linear-gradient(140deg,var(--blue) 0%,var(--blue-d) 100%);display:grid;place-items:center;box-shadow:var(--sh)}
+.adm-bar .mark svg{width:23px;height:23px}
+.adm-bar b{font-size:1.05rem;font-weight:800;color:var(--foreground)}
+.adm-bar span{display:block;font-size:.76rem;color:var(--muted-foreground);font-weight:700}
+.adm-bar .th-toggle{margin-inline-start:auto}
+.adm-lock{background:var(--card);border:1px solid var(--border);border-radius:22px;box-shadow:var(--sh);padding:1.8rem 1.4rem;text-align:center;margin-top:1.2rem}
+.adm-lock .ic{width:64px;height:64px;border-radius:20px;background:var(--secondary);color:var(--primary);display:grid;place-items:center;margin:0 auto .9rem}
+.adm-lock h1{font-size:1.25rem;margin-bottom:.3rem;color:var(--foreground)}
+.adm-lock p{color:var(--muted-foreground);font-size:.88rem;margin-bottom:1.1rem}
+.adm-lock input{width:100%;border:1.5px solid var(--border);border-radius:14px;padding:.8rem 1rem;font:inherit;font-size:1rem;background:var(--muted-bg);color:var(--foreground);text-align:center;letter-spacing:.06em}
+.adm-lock input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent)}
+.adm-lock .btn{width:100%;justify-content:center;margin-top:.8rem}
+.toast.err{background:var(--red)}
+.adm-lock .err{color:var(--red);font-size:.82rem;font-weight:700;min-height:1.2em;margin-top:.5rem}
+.adm-types{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.4rem}
+.adm-type{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:1.2rem .9rem;text-align:center;cursor:pointer;transition:transform .3s,border-color .3s,box-shadow .3s,background-color .2s}
+.adm-type:hover{transform:translateY(-4px);border-color:var(--cta);box-shadow:var(--sh-cta)}
+.adm-type:active{transform:scale(.97)}
+.adm-type .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin:0 auto .6rem}
+.adm-type .ic.b{background:var(--secondary);color:var(--primary)}
+.adm-type .ic.r{background:var(--red-l);color:var(--red)}
+.adm-type b{display:block;font-size:.98rem;color:var(--foreground)}
+.adm-type span{font-size:.74rem;color:var(--muted-foreground);font-weight:700}
+.adm-sec-title{font-size:.8rem;font-weight:800;color:var(--muted-foreground);margin:.4rem .2rem .8rem}
+.adm-form{background:var(--card);border:1px solid var(--border);border-radius:22px;box-shadow:var(--sh);padding:1.3rem 1.1rem}
+.adm-form h2{font-size:1.1rem;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;color:var(--foreground)}
+.adm-form h2 .bk{margin-inline-start:auto;font-size:.8rem;color:var(--primary);background:none;border:none;cursor:pointer;font-weight:800;font-family:inherit}
+.adm-f{margin-bottom:.9rem}
+.adm-f label{display:block;font-size:.83rem;font-weight:800;margin-bottom:.35rem;color:var(--foreground)}
+.adm-f label i{font-style:normal;color:var(--muted-foreground);font-weight:600}
+.adm-f input,.adm-f textarea,.adm-f select{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:.68rem .9rem;font:inherit;background:var(--muted-bg);color:var(--foreground);box-sizing:border-box}
+.adm-f input:focus,.adm-f textarea:focus,.adm-f select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent);background:var(--card)}
+.adm-f textarea{min-height:84px;resize:vertical}
+.adm-f .hint{font-size:.72rem;color:var(--muted-foreground);margin-top:.25rem;font-weight:600}
+.adm-f input[type=date]{text-align:start}
+.adm-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.adm-chips .f-chip.on{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.adm-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.5rem}
+.adm-photos .ph-item{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--muted-bg)}
+.adm-photos .ph-item img{width:100%;height:100%;object-fit:cover}
+.adm-photos .ph-item button{position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-size:.8rem;line-height:1}
+.adm-photos .ph-add{aspect-ratio:1;border:1.5px dashed var(--line-2);border-radius:12px;background:none;color:var(--muted-foreground);cursor:pointer;display:grid;place-items:center;font-size:1.4rem;transition:border-color .2s,color .2s}
+.adm-photos .ph-add:hover{border-color:var(--primary);color:var(--primary)}
+.adm-actions{display:flex;gap:.6rem;margin-top:1.1rem}
+.adm-actions .btn{flex:1;justify-content:center}
+.adm-review{background:var(--muted-bg);border:1px solid var(--border);border-radius:14px;padding:.9rem;font-size:.86rem;margin-bottom:1rem}
+.adm-review dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:0}
+.adm-review dt{font-weight:800;color:var(--muted-foreground);white-space:nowrap}
+.adm-review dd{margin:0;color:var(--foreground)}
+.adm-review .rv-photos{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.4rem}
+.adm-review .rv-photos img{width:56px;height:56px;object-fit:cover;border-radius:9px;border:1px solid var(--border)}
+.adm-done{text-align:center;padding:2rem .6rem}
+.adm-done .ok{width:70px;height:70px;border-radius:50%;background:var(--secondary);color:var(--primary);display:grid;place-items:center;margin:0 auto 1rem}
+.adm-done h2{font-size:1.2rem;margin-bottom:.4rem;color:var(--foreground)}
+.adm-done p{color:var(--muted-foreground);font-size:.88rem;margin-bottom:1.2rem}
+.adm-pending{background:color-mix(in srgb,var(--red-l) 100%,transparent);border:1px dashed var(--red);color:var(--red);border-radius:14px;padding:.8rem 1rem;font-size:.84rem;font-weight:700;margin-top:1rem}
+.dark .adm-pending{background:#2a1218;color:#ff9aa2}
+.adm-prog{margin-top:.8rem;display:none}
+.adm-prog.on{display:block}
+.adm-prog .bar{height:8px;border-radius:99px;background:var(--muted-bg);border:1px solid var(--border);overflow:hidden}
+.adm-prog .bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:99px;transition:width .3s}
+.adm-prog span{font-size:.76rem;color:var(--muted-foreground);font-weight:700;display:block;margin-top:.3rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="adm">
+  <div class="adm-bar">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.3-9.2-8.6C1.2 8.9 3 5.5 6.2 5c1.9-.3 3.8.7 4.8 2.2C12 5.7 13.9 4.7 15.8 5c3.2.5 5 3.9 3.4 6.9-2.2 4.3-7.2 8.6-7.2 8.6z"/></svg></span>
+    <div><b>لوحة النشر</b><span>قوافل طبية رسالة · فرع مدينة نصر</span></div>
+  </div>
+
+  <section class="adm-lock" id="adm-lock">
+    <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <h1>منطقة خاصة</h1>
+    <p>اللوحة دي لنشر أخبار وقوافل الفرع على الموقع. اكتب كلمة السر.</p>
+    <input type="password" id="adm-pass" inputmode="text" autocomplete="current-password" placeholder="كلمة السر" aria-label="كلمة السر">
+    <button class="btn btn-blue" id="adm-unlock">دخول</button>
+    <div class="err" id="adm-err"></div>
+  </section>
+
+  <main id="adm-app" hidden>
+    <p class="adm-sec-title">اختار نوع المنشور</p>
+    <div class="adm-types" id="adm-types">
+      <button class="adm-type" data-type="news"><span class="ic b"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg></span><b>خبر</b><span>يظهر في صفحة الأخبار</span></button>
+      <button class="adm-type" data-type="convoy"><span class="ic r"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V8a1 1 0 0 1 1-1h9v9"/><path d="M13 9h4l3 3v4"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><b>قافلة قادمة</b><span>تظهر في القوافل والشريط</span></button>
+      <button class="adm-type" data-type="event"><span class="ic r"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><b>إيفنت / فعالية</b><span>يظهر في صفحة الأخبار</span></button>
+      <button class="adm-type" data-type="course"><span class="ic b"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg></span><b>كورس / تدريب</b><span>يظهر في صفحة الأخبار</span></button>
+    </div>
+
+    <div class="adm-form" id="adm-form" hidden></div>
+    <div class="adm-pending" id="adm-pending" hidden>لوحة النشر لسه قيد التفعيل: النشر الفعلي هيتفعل بعد ما السكربت يتنشر على حساب جوجل. كل اللي هنا هيفضل شغال زي ما هو.</div>
+  </main>
+</div>
+<script src="main.js?v=51"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>
