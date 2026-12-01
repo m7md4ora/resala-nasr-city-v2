@@ -645,3 +645,6 @@ footer.site::before{background:linear-gradient(90deg,var(--red) 0 24%,var(--blue
 .f-brand .mark{width:auto;height:auto;background:var(--w);border-radius:16px;padding:.55rem .8rem;display:inline-block}
 .f-brand .mark img{display:block;height:74px;width:auto}
 @media(max-width:480px){.brand .bt span{display:none}.brand .mark img{height:42px}}
+.brand .mark img{height:66px}
+.nav{padding:.3rem .9rem}
+@media(max-width:480px){.brand .mark img{height:54px}}
