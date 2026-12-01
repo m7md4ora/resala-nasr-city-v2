@@ -128,6 +128,8 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); go(-1); }
     if (e.key === 'Home') { e.preventDefault(); cur = 0; render(); }
     if (e.key === 'End') { e.preventDefault(); cur = targets.length - 1; render(); }
+    if (e.key === 'Home') { e.preventDefault(); cur = 0; render(); }
+    if (e.key === 'End') { e.preventDefault(); cur = targets.length - 1; render(); }
   });
   /* drag */
   var drag = false;
