@@ -19,9 +19,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){mmOpen(fals
 /* floating volunteer button: shows after the hero, hides near the footer or when the menu is open */
 var fab=document.querySelector('.fab'),ftr=document.querySelector('footer.site');
 if(fab){
-  var nearFooter=false;
+  var nearFooter=false,ftrIn=false,zones=0;
   var upd=function(){fab.classList.toggle('show',window.scrollY>520&&!nearFooter&&!document.body.classList.contains('menu-open'));};
-  if('IntersectionObserver' in window&&ftr){new IntersectionObserver(function(en){nearFooter=en[0].isIntersecting;upd();},{rootMargin:'0px 0px 60px 0px'}).observe(ftr);}
+  if('IntersectionObserver' in window&&ftr){new IntersectionObserver(function(en){ftrIn=en[0].isIntersecting;nearFooter=(ftrIn||zones>0);upd();},{rootMargin:'0px 0px 60px 0px'}).observe(ftr);}
+  if('IntersectionObserver' in window){var zio=new IntersectionObserver(function(en){en.forEach(function(x){zones+=x.isIntersecting?1:-1;});nearFooter=(ftrIn||zones>0);upd();});
+    document.querySelectorAll('.cta,.join,form,.amts,.dn-box').forEach(function(z){zio.observe(z);});}
   window.addEventListener('scroll',upd,{passive:true});upd();
   new MutationObserver(upd).observe(document.body,{attributes:true,attributeFilter:['class']});
 }
