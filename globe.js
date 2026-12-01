@@ -163,6 +163,7 @@
       camera.aspect = s.clientWidth / s.clientHeight; camera.updateProjectionMatrix();
       renderer.setSize(s.clientWidth, s.clientHeight);
     }
+    window.__globe = { camera: camera, renderer: renderer, markers: markers, group: globeGroup };
     animate();
   }
 
