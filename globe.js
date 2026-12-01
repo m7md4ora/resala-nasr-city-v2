@@ -69,15 +69,18 @@
   function loadVillages() {
     try {
       var SHEET = '1qe-QJUxRk4DeXa25UrZ-LMzjyo8DBNop7C5Sunhq0Fg';
-      fetch('https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tqx=out:csv&headers=1&sheet=' + encodeURIComponent('الأماكن'))
+      fetch('https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent('الأماكن'))
         .then(function (r) { return r.text(); })
         .then(function (txt) {
           var rows = txt.split('\n').map(function (l) {
             return l.split(',').map(function (c) { return c.replace(/^"|"$/g, '').trim(); });
           });
+          var head = rows[0] || [];
+          var vi = head.findIndex(function (h) { return h.indexOf('القرى') !== -1; });
+          if (vi < 1) vi = 3;
           (window.GLOBE_PLACES || []).forEach(function (p) {
             var row = rows.find(function (r) { return r[0] === p.gov; });
-            if (row && row[3]) p.villageList = row[3].split('،').map(function (v) { return v.trim(); }).filter(Boolean);
+            if (row && row[vi]) p.villageList = row[vi].split('،').map(function (v) { return v.trim(); }).filter(Boolean);
           });
         }).catch(function () {});
     } catch (e) {}
