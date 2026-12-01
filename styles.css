@@ -1160,3 +1160,4 @@ html{overflow-x:clip}
 
 /* stat plain-language notes (storytelling brief) */
 .stat .note{color:var(--muted-t);font-size:.74rem;font-weight:600;line-height:1.75;margin-top:.5rem}
+.stats-card .stat .note{color:color-mix(in srgb,var(--on-primary) 72%,transparent)}
