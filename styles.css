@@ -776,3 +776,10 @@ footer.site :focus-visible,.join :focus-visible,.pv-dark :focus-visible,.nc-band
 
 /* P0 fix: ghost button text inside mobile menu was white-on-white */
 .m-menu .panel a.btn-ghost{color:var(--blue-d)}
+
+/* hero team group photo: show full photo, never crop faces */
+.h-media{min-height:0}
+.h-media .main{position:relative;inset:auto;aspect-ratio:4000/1923}
+.h-media .cf1{bottom:-14px}
+.h-media .h-sub{bottom:-28px}
+@media(max-width:560px){.h-media .h-sub{bottom:-22px}}
