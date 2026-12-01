@@ -688,3 +688,16 @@ footer.site :focus-visible,.join :focus-visible,.pv-dark :focus-visible,.nc-band
 @media(max-width:960px){.m-menu .panel{box-sizing:border-box;width:min(320px,84vw)}}
 
 @media(max-width:640px){.hero .h-media .main .ph .demo-tag{top:74%;left:50%;right:auto;transform:translateX(-50%)}}
+
+/* news from the Google Sheet */
+.conv.has-media{grid-column:1/-1}
+.conv .cv-desc{font-size:.9rem;color:var(--ink);line-height:1.8;margin:.2rem 0 0}
+.conv .thumb.real{background:var(--off)}
+.conv .thumb img.cv-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.conv .cv-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin-top:.6rem}
+.conv .cv-photos img.cv-photo{position:static;width:100%;height:auto;aspect-ratio:4/3;border-radius:12px;object-fit:cover}
+.conv .cv-stat{margin:.8rem 0 0;max-width:560px;width:100%;align-self:center}
+.conv .cv-stat img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.conv .cv-stat.bad,.conv img.bad{display:none}
+.cv-empty{grid-column:1/-1;text-align:center;color:var(--muted-t);padding:2rem 0}
+@media(max-width:960px){.conv.has-media{grid-column:auto}}
