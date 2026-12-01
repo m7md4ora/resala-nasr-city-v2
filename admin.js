@@ -93,12 +93,15 @@ function openForm(type){
   formBox.innerHTML='<h2>'+T.label+'<button class="bk" type="button" id="f-back">‹ رجوع</button></h2>'+formDefs[type]()+
     '<div class="adm-actions"><button class="btn btn-blue" type="button" id="f-review">معاينة قبل النشر</button></div>'+
     '<div class="adm-prog" id="adm-prog"><div class="bar"><i></i></div><span></span></div>';
+  document.querySelector('.adm-sec-title').hidden=true;
+  document.getElementById('adm-types').hidden=true;
+  document.getElementById('adm-pending').hidden=true;
   formBox.hidden=false;
   formBox.scrollIntoView({behavior:'smooth',block:'start'});
   bindForm();
 }
 function bindForm(){
-  document.getElementById('f-back').addEventListener('click',function(){formBox.hidden=true;formBox.innerHTML='';});
+  document.getElementById('f-back').addEventListener('click',function(){formBox.hidden=true;formBox.innerHTML='';document.querySelector('.adm-sec-title').hidden=false;document.getElementById('adm-types').hidden=false;document.getElementById('adm-pending').hidden=false;window.scrollTo({top:0,behavior:'smooth'});});
   var d=document.getElementById('f-date');
   if(d&&!d.value){var t=new Date();d.value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
   var prog=document.getElementById('f-prog');
