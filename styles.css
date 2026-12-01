@@ -684,3 +684,5 @@ footer.site :focus-visible,.join :focus-visible,.pv-dark :focus-visible,.nc-band
 .lightbox :focus-visible{outline-color:var(--w)}
 .social a:hover{background:var(--blue)}
 .gal-i{cursor:zoom-in}
+
+@media(max-width:960px){.m-menu .panel{box-sizing:border-box;width:min(320px,84vw)}}
