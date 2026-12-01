@@ -1051,3 +1051,11 @@ nav.links a:hover{color:var(--hero-accent)}
 
 /* dark header glass */
 .dark header.site{background:color-mix(in srgb,var(--background) 78%,transparent)}
+
+/* restyle fixes r1 */
+header.site{width:min(1120px,94%)}
+.brand,.brand .bt{flex:none;white-space:nowrap}
+nav.links{flex:none}
+@media(max-width:1250px){nav.links{gap:.65rem}nav.links a{font-size:.84rem}}
+.dark .btn-ghost{color:var(--foreground);border-color:var(--border)}
+.dark .hero::after{opacity:.55}
