@@ -46,7 +46,7 @@ passIn.addEventListener('keydown',function(e){if(e.key==='Enter')unlock();});
 function showApp(){
   lock.hidden=true;app.hidden=false;
   if(!ENDPOINT)pendingNote.hidden=false;
-  var t=document.querySelector('.adm-bar span');if(t)t.textContent='قوافل طبية رسالة · فرع مدينة نصر — مسؤول النشر';
+  var t=document.querySelector('.adm-bar>div span');if(t)t.textContent='قوافل طبية رسالة · فرع مدينة نصر';
 }
 if(pass()){passIn.value=pass();showApp();}
 
