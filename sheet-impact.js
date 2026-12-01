@@ -57,7 +57,7 @@
     var ylab = document.getElementById('w-years');
     ylab.textContent = '';
     targets.forEach(function (t, i) {
-      var p = pos(angle(i), 118);
+      var p = pos(angle(i), 128);
       var tx = document.createElementNS(ns, 'text');
       tx.setAttribute('x', p[0]); tx.setAttribute('y', p[1]);
       tx.setAttribute('text-anchor', 'middle');
