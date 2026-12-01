@@ -138,7 +138,9 @@
     pointsGroup = new THREE.Group(); globeGroup.add(pointsGroup);
     (window.GLOBE_PLACES || []).forEach(function (p, idx) {
       var g = new THREE.Group();
-      var pos = llToV3(p.lat, p.lng, 1.01);
+      var sLat = 28.5 + (p.lat - 28.5) * 1.7, sLng = 31.3 + (p.lng - 31.3) * 1.7;
+      var pos = llToV3(sLat, sLng, 1.01);
+      p._lat = sLat;
       g.position.copy(pos);
       var dot = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 12), new THREE.MeshBasicMaterial({ color: 0x7ec4ff }));
       g.add(dot);
@@ -149,12 +151,12 @@
       /* اسم المحافظة */
       var cv = document.createElement('canvas'); cv.width = 256; cv.height = 80;
       var cx = cv.getContext('2d');
-      cx.font = '700 44px Cairo, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      cx.font = '700 46px Cairo, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
       cx.shadowColor = 'rgba(0,0,0,.8)'; cx.shadowBlur = 10; cx.fillStyle = '#ffffff';
       cx.fillText(p.gov, 128, 42);
       var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: true }));
-      sp.scale.set(0.34, 0.106, 1);
-      sp.position.set(0, 0.085, 0);
+      sp.scale.set(0.2, 0.062, 1);
+      sp.position.set(0, 0.06, 0);
       sp.material.opacity = 0;
       g.add(sp);
       g.userData = { idx: idx, gov: p.gov, halo: halo, label: sp };
@@ -227,8 +229,8 @@
     var g = markers[idx];
     var target = g.position.clone().normalize();
     rotYT = -Math.atan2(target.x, target.z);
-    rotXT = Math.max(-0.6, Math.min(1.2, p.lat * Math.PI / 180 * 0.9));
-    targetZ = 1.35;
+    rotXT = Math.max(-0.6, Math.min(1.2, p._lat * Math.PI / 180 * 0.85));
+    targetZ = 1.6;
   }
 
   function resetView() {
@@ -261,9 +263,9 @@
       globeGroup.rotation.x = rotXT;
       camera.position.z = targetZ;
     }
-    var pulse = 0.22 + Math.abs(Math.sin(Date.now() * 0.003)) * 0.14;
+    var pulse = 0.14 + Math.abs(Math.sin(Date.now() * 0.003)) * 0.1;
     markers.forEach(function (g) {
-      if (g.userData.halo) g.userData.halo.material.opacity = reduced ? 0.28 : pulse;
+      if (g.userData.halo) g.userData.halo.material.opacity = reduced ? 0.2 : pulse;
       if (g.userData.label) { g.userData.label.material.opacity += (((focusedIdx === g.userData.idx) ? 1 : 0) - g.userData.label.material.opacity) * 0.15; }
     });
     renderer.render(scene, camera);
