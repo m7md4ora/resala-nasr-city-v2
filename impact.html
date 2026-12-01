@@ -58,7 +58,7 @@
     </div>
     <div class="art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h4"/></svg></div>
   </div>
-</section><section><div class="container">
+</section><section class="wheel-sec"><div class="container">
   <div class="s-head center rv"><div><span class="kick">سنة بسنة</span><h2>إحصائيات قوافل طبية مدينة نصر</h2><p>اسحب العجلة أو استخدم الأسهم للتنقل بين السنين.</p><p style="margin-top:10px"><button type="button" class="gl-nav-btn" onclick="openGlobe()">الأماكن اللي وصلنالها 🌍</button></p></div></div>
   <div class="wheel-wrap" id="yr-wheel" tabindex="0" role="group" aria-label="اختيار السنة">
     <div class="wheel-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><span class="n1">3,175</span><span class="n2">4,015</span><span class="n3">26,444</span><span class="n4">14,866</span></div>
@@ -89,9 +89,12 @@
 </div></section>
 <section class="sec-alt" id="tdet"><div class="container">
   <div class="tdet">
-    <h3 id="td-title">تفاصيل التارجت</h3>
+    <button class="bd-back" id="td-back" type="button" aria-label="الرجوع إلى اختيار السنة">← رجوع</button>
+    <span class="kick rv" id="td-pill">تفاصيل التارجت</span>
+    <h3 id="td-title" class="rv d1">تفاصيل التارجت</h3>
     <p class="t-sub" id="td-sub" style="color:var(--muted-t)"></p>
-    <h4 style="margin-top:1.2rem;color:var(--blue-d);font-weight:900">قوافل وكامبات السنة</h4>
+    <h4 style="margin-top:1.2rem;color:var(--blue-d);font-weight:900">قوافل التارجت</h4>
+    <p class="t-sub" style="color:var(--muted-t)">رحلات من العطاء وصلت لأماكن مختلفة.</p>
     <div class="tcv-g" id="td-list"></div>
     <h4 style="margin-top:1.8rem;color:var(--blue-d);font-weight:900">إحصائيات التارجت</h4>
     <div class="tiles">
@@ -102,12 +105,16 @@
     </div>
     <div class="board" id="board" hidden>
       <h4 style="margin:1.8rem 0 .4rem;color:var(--blue-d);font-weight:900">بورد التارجت</h4>
-      <div class="rope" aria-hidden="true"></div>
-      <div class="board-sc" id="board-sc"></div>
-      <div class="board-nav">
-        <button id="bd-next" type="button" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-        <button id="bd-prev" type="button" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <p class="t-sub" style="color:var(--muted-t)">لحظات من العطاء.. وذكريات صنعت الأثر.</p>
+      <div class="board-vp" id="board-vp">
+        <svg class="rope-svg" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q 250 30 500 16 T 1000 8" fill="none" stroke="var(--line-2)" stroke-width="2.5"/></svg>
+        <div class="board-sc" id="board-sc"></div>
       </div>
+      <div class="board-nav">
+        <button id="bd-prev" type="button" aria-label="الصورة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button id="bd-next" type="button" aria-label="الصورة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+      <div style="text-align:center;margin-top:.8rem"><span class="demo-note">صور البورد مؤقتة لحين رفع صور التوثيق الرسمية</span></div>
     </div>
     <div style="text-align:center;margin-top:1.2rem"><span class="demo-note">أرقام القوافل موثقة من تصميم إحصائيات كل قافلة، وأرقام الأطباء والمتطوعين قيد التوثيق</span></div>
   </div>
@@ -207,6 +214,7 @@
   <script src="globe.js?v=2" defer></script>
 <script src="sheet-convoys.js?v=41" defer></script>
 <script src="sheet-settings.js?v=1" defer></script>
-<script src="sheet-impact.js?v=47" defer></script>
+<script src="board.js?v=1" defer></script>
+<script src="sheet-impact.js?v=48" defer></script>
 </body>
 </html>

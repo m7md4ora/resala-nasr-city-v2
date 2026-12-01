@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+<rect width="800" height="1000" fill="#fde7ec"/>
+<circle cx="400" cy="430" r="150" fill="#e2224b" opacity=".16"/>
+<circle cx="400" cy="430" r="96" fill="#e2224b" opacity=".28"/>
+<g fill="none" stroke="#e2224b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+<path d="M330 430 h140 M400 360 v140"/>
+</g>
+<text x="400" y="700" text-anchor="middle" font-family="Cairo,Arial" font-size="64" font-weight="700" fill="#e2224b">صورة مؤقتة</text>
+<text x="400" y="770" text-anchor="middle" font-family="Cairo,Arial" font-size="40" fill="#e2224b" opacity=".75">تُستبدل بصور التوثيق</text>
+</svg>
