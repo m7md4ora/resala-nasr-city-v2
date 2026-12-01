@@ -6,7 +6,7 @@
   var ov = null, built = false, renderer = null, scene = null, camera = null, raf = 0;
   var globeGroup = null, pointsGroup = null, raycaster = null, pointer = null;
   var markers = [], introT = 0, reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var targetZ = 6.0, fullZ = 3.4, egyptZ = 1.6, focused = false, focusedIdx = -1, dragging = false, idleT = 0, rotYT = 0, rotXT = 0.35, introPhase = 0;
+  var targetZ = 6.0, fullZ = 3.4, egyptZ = 2.4, focused = false, focusedIdx = -1, dragging = false, idleT = 0, rotYT = 0, rotXT = 0.35, introPhase = 0;
   var TEX = 'https://unpkg.com/three-globe@2.31.1/example/img/';
 
   function loadScript(src, cb) {
@@ -160,8 +160,8 @@
       cx.fillStyle = '#ffffff';
       cx.fillText(p.gov, 128, 42);
       var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: true }));
-      sp.scale.set(0.064, 0.02, 1);
-      sp.position.set(0, 0.045, 0);
+      sp.scale.set(0.05, 0.0156, 1);
+      sp.position.set(0, 0.04, 0);
       sp.material.opacity = 0;
       g.add(sp);
       g.userData = { idx: idx, gov: p.gov, halo: halo, label: sp };
