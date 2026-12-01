@@ -123,3 +123,32 @@ document.addEventListener('submit',function(e){
   if(t){t.textContent='نموذج تجريبي للعرض فقط — لم يتم إرسال أي بيانات';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3600);}
 });
 })();
+
+/* theme toggle (visual identity restyle) */
+(function(){
+  var MOON='<svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var SUN='<svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>';
+  function makeToggle(){
+    var b=document.createElement('button');
+    b.className='th-toggle';b.type='button';
+    b.setAttribute('aria-label','تبديل الوضع');b.title='تبديل الوضع';
+    b.innerHTML=MOON+SUN;
+    b.addEventListener('click',function(){
+      var d=document.documentElement.classList.toggle('dark');
+      try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}
+    });
+    return b;
+  }
+  var nav=document.querySelector('.nav');
+  if(nav){
+    var cta=nav.querySelector('.btn-vol');
+    var t=makeToggle();
+    if(cta&&cta.parentNode===nav){nav.insertBefore(t,cta)}else{nav.appendChild(t)}
+  }
+  var panel=document.querySelector('.m-menu .panel');
+  if(panel){
+    var t2=makeToggle();
+    t2.style.marginTop='.6rem';
+    panel.appendChild(t2);
+  }
+})();

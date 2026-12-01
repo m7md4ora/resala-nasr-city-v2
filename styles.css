@@ -904,3 +904,150 @@ footer.site :focus-visible,.join :focus-visible,.pv-dark :focus-visible,.nc-band
 
 /* fix v45: stats band must not overlap the next-convoy card or the new hero photo */
 .stats-band{margin-top:1.6rem}
+
+/* ===== Visual identity restyle + dark theme (v46) — tokens in ONE place ===== */
+:root{
+  /* brief tokens */
+  --background:#fbfeff;--foreground:#020618;--card:#ffffff;
+  --primary:#008cc0;--on-primary:#ffffff;
+  --secondary:#dff6ff;--accent:#d2f1ff;--accent-text:#004978;
+  --muted-bg:#eff6fb;--muted-foreground:#62748e;
+  --border:#e2e8f0;
+  --hero-bg:#d8f3ff;--hero-text:#031c30;--hero-accent:#007db0;
+  --cta:#e2224b;--on-cta:#ffffff;
+  /* aliases (old names -> brief tokens; derived values documented) */
+  --blue:var(--primary);--blue-d:var(--hero-text);--blue-s:#37a4d5;
+  --red:var(--cta);--red-d:#b81d3d;--red-l:#fce7ec;          /* red-d/red-l: derived shades */
+  --w:#FFFFFF;--off:var(--muted-bg);--blue-l:var(--secondary);
+  --ink:var(--foreground);--muted:var(--muted-foreground);--muted-t:var(--muted-foreground);
+  --blue-h:var(--hero-accent);--line:var(--border);--line-2:#cbd9e4; /* line-2: derived darker border */
+  --on-d:#c9daea;--on-d2:#93abc3;--red-on-d:#ff9aa2;
+  --sh:0 20px 50px -20px rgba(0,140,192,.35);--sh-lg:0 20px 50px -20px rgba(0,140,192,.35);
+  --sh-cta:0 10px 30px -8px rgba(226,34,75,.7);
+}
+.dark{
+  --background:#071117;--foreground:#ebf3f7;--card:#0d1a23;
+  --primary:#37a4d5;--on-primary:#04222f;
+  --secondary:#112431;--accent:#112431;--accent-text:#d2f1ff;
+  --muted-bg:#121f28;--muted-foreground:#94a8b6;
+  --border:rgba(255,255,255,.10);
+  --hero-bg:#000f1c;--hero-text:#ebf3f7;--hero-accent:#67c4f2;
+  --cta:#e2224b;--on-cta:#ffffff;
+  --blue-d:#0a1a26;        /* dark surfaces in dark mode */
+  --red-l:#2a1218;--line-2:rgba(255,255,255,.16);
+  --on-d:#b8cbd9;--on-d2:#8ba1b3;
+  --sh:0 20px 50px -20px rgba(0,0,0,.6);--sh-lg:0 20px 50px -20px rgba(0,0,0,.6);
+}
+
+/* base */
+body{background:var(--background);color:var(--foreground);transition:background-color .2s ease,color .2s ease}
+section,header.site,footer.site,.p-hero,.hero,.m-menu .panel,.ribbon{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+section{background:var(--background)}
+.sec-alt{background:var(--muted-bg)}
+::selection{background:var(--secondary);color:var(--accent-text)}
+
+/* floating glass navbar (pill) */
+header.site{top:.7rem;width:min(1024px,94%);margin-inline:auto;border-radius:999px;border:1px solid var(--border);background:color-mix(in srgb,var(--background) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header.site.scrolled{border-color:var(--border);box-shadow:var(--sh)}
+.nav{padding:.55rem 1.1rem;gap:.9rem}
+nav.links{gap:1rem}
+nav.links a{font-size:.9rem}
+nav.links a:hover{color:var(--hero-accent)}
+
+/* theme toggle */
+.th-toggle{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--foreground);display:grid;place-items:center;cursor:pointer;position:relative;padding:0;transition:border-color .2s,background-color .2s}
+.th-toggle:hover{border-color:var(--primary)}
+.th-toggle:focus-visible{outline:3px solid var(--blue-s);outline-offset:2px}
+.th-toggle svg{position:absolute;width:20px;height:20px;transition:opacity .3s,transform .3s}
+.th-toggle .ic-moon{opacity:1;transform:rotate(0deg)}
+.th-toggle .ic-sun{opacity:0;transform:rotate(90deg)}
+.dark .th-toggle .ic-moon{opacity:0;transform:rotate(-90deg)}
+.dark .th-toggle .ic-sun{opacity:1;transform:rotate(0deg)}
+
+/* buttons: pill + press/hover */
+.btn{border-radius:999px;transition:transform .15s ease,filter .15s ease,background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:none;filter:brightness(1.08)}
+.btn:active{transform:scale(.96)}
+.btn-blue{color:var(--on-primary);box-shadow:0 20px 50px -20px rgba(0,140,192,.35)}
+.btn-blue:hover{background:var(--blue);filter:brightness(1.08)}
+.btn-red{color:var(--on-cta);box-shadow:var(--sh-cta)}
+.btn-red:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn-red:active{transform:scale(.95)}
+.btn-ghost{border-radius:999px;border-width:2px;background:transparent}
+.w-nav button,.board-nav button{transition:transform .15s,border-color .2s,color .2s,background-color .2s}
+.w-nav button:active,.board-nav button:active{transform:scale(.96)}
+
+/* cards: border token, hover lift + cta border/shadow */
+.cmt,.svc,.conv,.news-c,.tst,.rep,.chart,.form,.tdet,.tgt-card,.cdet,.tcv,.bcard,.next-card,.stats-card,.amt,.pl{border-color:var(--border)}
+.cmt,.svc,.conv,.news-c,.tst,.rep,.tcv{transition:transform .3s,box-shadow .3s,border-color .3s,background-color .2s,color .2s}
+.cmt:hover,.svc:hover,.conv:hover,.news-c:hover,.tst:hover,.rep:hover,.tcv:hover{border-color:var(--cta);box-shadow:var(--sh-cta)}
+.cmt:active,.svc:active,.conv:active,.news-c:active,.tst:active,.rep:active,.tcv:active{transform:scale(.98)}
+.bcard:hover{border-color:var(--cta);box-shadow:var(--sh-cta)}
+
+/* images/logos hover */
+.thumb img,.about-g .media img,.reveal-img img,.cv-photo{transition:transform .5s}
+.thumb:hover img,.about-g .media:hover img,.reveal-img:hover img,.cv-photo:hover{transform:scale(1.03)}
+
+/* home hero per brief */
+.hero{background:var(--hero-bg)}
+.hero::before{content:"";position:absolute;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--hero-accent) 15%,transparent),transparent 65%);top:-130px;left:-110px;pointer-events:none}
+.hero::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cta) 22%,transparent),transparent 65%);bottom:-150px;right:-90px;pointer-events:none}
+.hero h1{color:var(--hero-text);filter:drop-shadow(0 0 28px color-mix(in srgb,var(--hero-accent) 45%,transparent))}
+.hero h1 em{color:var(--hero-accent)}
+.hero h1 em::after{background:color-mix(in srgb,var(--hero-accent) 18%,transparent)}
+.h-ecg{position:absolute;bottom:18px;right:0;left:0;width:100%;height:64px;pointer-events:none;opacity:.4;color:var(--hero-accent)}
+.h-ecg path{stroke-dasharray:6 10;animation:ecg 9s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:-160}}
+@media(prefers-reduced-motion:reduce){.h-ecg path{animation:none}}
+
+/* inner page heroes per brief */
+.p-hero,.p-hero.pv-blue,.p-hero.pv-impact{background:linear-gradient(180deg,var(--hero-bg) 0%,var(--background) 100%)}
+.p-hero h1,.p-hero .lead{color:var(--hero-text)}
+.p-hero .crumb{color:var(--muted-foreground)}
+.p-hero .art{color:var(--hero-accent);opacity:.9}
+
+/* stats: colored band (primary, on-primary text) */
+.stats-card{background:var(--primary);border:none;color:var(--on-primary)}
+.stats-card .stat .num{color:var(--on-primary)}
+.stats-card .stat .num i{color:var(--on-primary)}
+.stats-card .stat .lbl{color:color-mix(in srgb,var(--on-primary) 85%,transparent)}
+.stats-card .stat+.stat::before{background:color-mix(in srgb,var(--on-primary) 25%,transparent)}
+.stats-card .num.soon{color:color-mix(in srgb,var(--on-primary) 85%,transparent)}
+.stats-band a{color:var(--blue)}
+.stats-band .stats-foot a{color:var(--blue)}
+
+/* dark mode surfaces (white -> card) */
+.dark .cmt,.dark .svc,.dark .form,.dark .conv,.dark .news-c,.dark .tst,.dark .rep,.dark .story,.dark .chart,.dark .next-card,.dark .cdet,.dark .tdet,.dark .tgt-card,.dark .bcard,.dark .f-chip,.dark .w-nav button,.dark .board-nav button,.dark .m-menu .panel,.dark .amt,.dark .card-float,.dark .steps .st .n,.dark .gal-i,.dark .pdf-off,.dark .f-range output{background:var(--card);border-color:var(--border)}
+.dark .cdet .cell,.dark .f-check,.dark .f-radios label{background:var(--muted-bg);border-color:var(--border)}
+.dark .f-field input,.dark .f-field select,.dark .f-field textarea{background:var(--muted-bg);border-color:var(--border);color:var(--foreground)}
+.dark .f-field input:focus,.dark .f-field select:focus,.dark .f-field textarea:focus{background:var(--card)}
+.dark .cv-empty{color:var(--muted-foreground)}
+.dark .cat-head .ln{background:var(--border)}
+.dark .steps .st::before{background:var(--border)}
+.dark .steps .st{color:var(--muted-foreground)}
+.dark .steps .st.on,.dark .steps .st.on .n{color:var(--foreground)}
+.dark .steps .st.on .n{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.dark .f-picked{background:var(--secondary);border-color:var(--primary);color:var(--foreground)}
+.dark .f-picked button{color:var(--primary)}
+.dark .f-radios label:has(input:checked){background:var(--secondary);border-color:var(--primary);color:var(--primary)}
+.dark .demo-note{background:var(--red-l);color:#ff9aa2}
+.dark .pdf-off{color:var(--muted-foreground)}
+.dark .chip.blue{background:var(--secondary);color:var(--accent-text)}
+.dark .chip.dark{background:var(--muted-bg);color:var(--foreground)}
+.dark .f-chip.on{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.dark .tile{background:#091521}
+.dark .stats-band a,.dark .stats-band .stats-foot a{color:var(--accent-text)}
+
+/* dark mode headings/text */
+.dark .brand .bt b,.dark .p-hero h1,.dark .card-float b,.dark .s-head h2,.dark .svc h3,.dark .conv .date,.dark .chip.dark,.dark .conv h3,.dark .news-c h3,.dark .story q,.dark .cmt h3,.dark .chart h3,.dark .bar .val,.dark .rep b,.dark .form h3,.dark .f-field label,.dark .amt,.dark .tst .who b,.dark .kicker,.dark .hero .trust .avatars i,.dark .big .num,.dark .cr-date,.dark .cd-svc li,.dark .cat-head b,.dark .cdet h3,.dark .cdet .cell b,.dark .f-check,.dark .f-range output,.dark .f-picked,.dark .w-yearbig,.dark .tgt-card h3,.dark .tdet h3,.dark .tcv b,.dark .bcard b,.dark .board-nav button,.dark .w-nav button,.dark .tdet h4,.dark .steps .st.on{color:var(--foreground)}
+.dark .tdet h4,.dark h4{color:var(--foreground)}
+.dark nav.links a{color:var(--foreground)}
+.dark nav.links a.active,.dark nav.links a:hover{color:var(--hero-accent)}
+.dark .lead,.dark .muted,.dark p{color:inherit}
+
+/* logos always on white */
+.dark .brand .mark,.dark .f-brand .mark{background:#fff;border-radius:14px}
+.dark .pl{background:#fff}
+
+/* dark header glass */
+.dark header.site{background:color-mix(in srgb,var(--background) 78%,transparent)}
