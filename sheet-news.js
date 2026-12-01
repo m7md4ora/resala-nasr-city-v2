@@ -97,9 +97,10 @@
     return a;
   }
   var url = 'https://docs.google.com/spreadsheets/d/' + CFG.sheetId + '/gviz/tq?tqx=out:csv&headers=1&gid=' + CFG.gid;
-  var ctl = window.AbortController ? new AbortController() : null;
-  var to = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
-  fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) {
+  function load() {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+    fetch(url + '&_=' + Date.now(), ctl ? { signal: ctl.signal } : {}).then(function (r) {
     if (!r.ok) throw new Error('http ' + r.status);
     return r.text();
   }).then(function (t) {
@@ -123,9 +124,12 @@
     }
     var on = document.querySelector('[data-group="news"] .f-chip.on');
     if (on && on.getAttribute('data-filter') !== 'all') on.click();
-  }).catch(function () {
-    clearTimeout(to);
-    box.innerHTML = fallback;
-    if (note) note.textContent = 'تعذر تحميل آخر الأخبار الآن، والمعروض نسخة محفوظة تجريبية.';
-  });
+    }).catch(function () {
+      clearTimeout(to);
+      if (!box.querySelector('[data-cat], .news-c, .ph')) box.innerHTML = fallback;
+      if (note && !box.firstChild) note.textContent = 'تعذر تحميل آخر الأخبار الآن، والمعروض نسخة محفوظة تجريبية.';
+    });
+  }
+  load();
+  setInterval(function () { if (!document.hidden) load(); }, 120000);
 })();
