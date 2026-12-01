@@ -32,7 +32,7 @@ if(fab){
       var els=document.elementsFromPoint(pts[i][0],pts[i][1]);
       for(var j=0;j<els.length;j++){var el=els[j];
         if(el===fab||fab.contains(el))continue;
-        if(el.matches&&el.matches('a,button,input,select,textarea,label,form,[data-menu],.cta,.join')){hit=true;break;}
+        if(el.closest&&el.closest('a,button,input,select,textarea,label,form,[data-menu],.cta,.join,.f-row,footer')){hit=true;break;}
       }
     }
     fab.classList.toggle('away',hit);
