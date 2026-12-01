@@ -260,9 +260,10 @@
       if (idleT > 120) rotYT += 0.0006;
     }
     if (!reduced) {
-      globeGroup.rotation.y += (rotYT - globeGroup.rotation.y) * 0.14;
-      globeGroup.rotation.x += (rotXT - globeGroup.rotation.x) * 0.14;
-      camera.position.z += (targetZ - camera.position.z) * 0.12;
+      globeGroup.rotation.y += (rotYT - globeGroup.rotation.y) * 0.22;
+      globeGroup.rotation.x += (rotXT - globeGroup.rotation.x) * 0.22;
+      camera.position.z += (targetZ - camera.position.z) * 0.2;
+      if (Math.abs(targetZ - camera.position.z) < 0.01) camera.position.z = targetZ;
     } else {
       globeGroup.rotation.y = rotYT;
       globeGroup.rotation.x = rotXT;
@@ -271,7 +272,11 @@
     var pulse = 0.1 + Math.abs(Math.sin(Date.now() * 0.003)) * 0.08;
     markers.forEach(function (g) {
       if (g.userData.halo) g.userData.halo.material.opacity = reduced ? 0.16 : pulse;
-      if (g.userData.label) { g.userData.label.material.opacity += (((focusedIdx === g.userData.idx) ? 1 : 0) - g.userData.label.material.opacity) * 0.15; }
+      if (g.userData.label) {
+        var lo = (camera.position.z < 2.9) ? 1 : 0;
+        if (focused && focusedIdx !== g.userData.idx) lo = 0.35;
+        g.userData.label.material.opacity += (lo - g.userData.label.material.opacity) * 0.15;
+      }
     });
     renderer.render(scene, camera);
   }
