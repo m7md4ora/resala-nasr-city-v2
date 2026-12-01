@@ -658,3 +658,7 @@ footer.site::before{background:linear-gradient(90deg,var(--red) 0 24%,var(--blue
 /* QA round: floating button never covers interactive elements */
 .fab.away{opacity:0;visibility:hidden;pointer-events:none}
 .fab.away{transition:none;opacity:0;visibility:hidden;pointer-events:none}
+/* QA round: control borders reach 3:1 (WCAG 1.4.11), approved grey #687887 */
+.f-field input,.f-field select,.f-field textarea,.amt,.f-chip{border-color:var(--muted)}
+.f-chip.on,.amt.on{border-color:var(--blue)}
+.amt.on{border-color:var(--red)}
