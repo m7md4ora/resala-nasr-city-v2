@@ -85,15 +85,20 @@
       return c;
     }
     photos.forEach(function (p, i) { track.appendChild(makeCard(p, i)); });
-    /* duplicate for seamless loop */
-    var half = track.cloneNode(true);
-    while (half.firstChild) track.appendChild(half.firstChild);
-    /* re-bind events lost by cloneNode: rebuild duplicates instead */
+    /* duplicate for seamless loop (rebuild so events stay bound) */
+    photos.forEach(function (p, i) {
+      var d = makeCard(p, i);
+      d.setAttribute('aria-hidden', 'true');
+      d.tabIndex = -1;
+      track.appendChild(d);
+    });
     sc.appendChild(track);
 
     var offset = 0, halfW = 0, raf = null, last = null;
     var paused = false, resumeT = null, dragging = false, dragged = false;
     var dragStartX = 0, dragStartOff = 0;
+    var OC = window.Board._onCleanup;
+    function listen(t, ev, fn, opt) { t.addEventListener(ev, fn, opt); OC(function () { t.removeEventListener(ev, fn, opt); }); }
 
     function measure() { halfW = track.scrollWidth / 2; }
     function apply() { track.style.transform = 'translateX(' + (-offset) + 'px)'; }
@@ -117,22 +122,24 @@
     if (reduced) {
       vp.classList.add('rm');
     } else {
-      vp.addEventListener('pointerenter', pause);
-      vp.addEventListener('pointerleave', function () { if (!dragging) resumeSoon(); });
-      document.addEventListener('visibilitychange', function () {
+      listen(vp, 'pointerenter', pause);
+      listen(vp, 'pointerleave', function () { if (!dragging) resumeSoon(); });
+      listen(document, 'visibilitychange', function () {
         if (document.hidden) pause(); else resumeSoon();
       });
       raf = requestAnimationFrame(tick);
+      OC(function () { if (raf) cancelAnimationFrame(raf); });
+      OC(function () { if (resumeT) clearTimeout(resumeT); });
     }
 
     /* drag */
-    vp.addEventListener('pointerdown', function (e) {
+    listen(vp, 'pointerdown', function (e) {
       dragging = true; dragged = false;
       dragStartX = e.clientX; dragStartOff = offset;
       pause();
       try { vp.setPointerCapture(e.pointerId); } catch (err) {}
     });
-    vp.addEventListener('pointermove', function (e) {
+    listen(vp, 'pointermove', function (e) {
       if (!dragging) return;
       var dx = e.clientX - dragStartX;
       if (Math.abs(dx) > 6) dragged = true;
@@ -144,8 +151,8 @@
       dragging = false; resumeSoon();
       setTimeout(function () { dragged = false; }, 60);
     }
-    vp.addEventListener('pointerup', endDrag);
-    vp.addEventListener('pointercancel', endDrag);
+    listen(vp, 'pointerup', endDrag);
+    listen(vp, 'pointercancel', endDrag);
 
     /* arrows: right = previous, left = next (RTL) */
     function step(dir) {
@@ -160,10 +167,18 @@
     if (prev) prev.onclick = function () { step(-1); };
     if (next) next.onclick = function () { step(1); };
 
-    window.addEventListener('resize', measure);
+    listen(window, 'resize', measure);
     setTimeout(measure, 60);
     setTimeout(measure, 600);
   }
 
-  window.Board = { mount: mount };
+  var teardowns = [];
+  function mountSafe(photos) {
+    teardowns.forEach(function (fn) { try { fn(); } catch (e) {} });
+    teardowns = [];
+    mount(photos);
+  }
+  function onCleanup(fn) { teardowns.push(fn); }
+
+  window.Board = { mount: mountSafe, _onCleanup: onCleanup };
 })();
