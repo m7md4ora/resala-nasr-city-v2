@@ -682,3 +682,4 @@ footer.site :focus-visible,.join :focus-visible,.pv-dark :focus-visible,.nc-band
 /* final QA: explicit focus rings for fields, chips, amounts, lightbox */
 .f-field input:focus-visible,.f-field select:focus-visible,.f-field textarea:focus-visible,.f-chip:focus-visible,.amt:focus-visible,.gal-i:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .lightbox :focus-visible{outline-color:var(--w)}
+.social a:hover{background:var(--blue)}
