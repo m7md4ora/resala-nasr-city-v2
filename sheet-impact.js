@@ -126,6 +126,8 @@
   wrap.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') { e.preventDefault(); cur = 0; render(); }
+    if (e.key === 'End') { e.preventDefault(); cur = targets.length - 1; render(); }
   });
   /* drag */
   var drag = false;
@@ -144,12 +146,14 @@
   svg.addEventListener('pointermove', function (e) { if (!drag) return; var c = nearest(angFromEvent(e)); if (c !== cur) { cur = c; render(); } });
   svg.addEventListener('pointerup', function () { drag = false; });
   svg.addEventListener('pointercancel', function () { drag = false; });
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sb = reduced ? 'auto' : 'smooth';
   document.getElementById('tg-btn').addEventListener('click', function () {
-    document.getElementById('tdet').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('tdet').scrollIntoView({ behavior: sb, block: 'start' });
   });
   var bs = document.getElementById('board-sc');
-  document.getElementById('bd-prev').addEventListener('click', function () { bs.scrollBy({ left: 230, behavior: 'smooth' }); });
-  document.getElementById('bd-next').addEventListener('click', function () { bs.scrollBy({ left: -230, behavior: 'smooth' }); });
+  document.getElementById('bd-prev').addEventListener('click', function () { bs.scrollBy({ left: 230, behavior: sb }); });
+  document.getElementById('bd-next').addEventListener('click', function () { bs.scrollBy({ left: -230, behavior: sb }); });
 
   get('التارجتات', function (trows, e1) {
     get('قوافل السنوات', function (crows, e2) {
