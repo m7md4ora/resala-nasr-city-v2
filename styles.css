@@ -1059,3 +1059,4 @@ nav.links{flex:none}
 @media(max-width:1250px){nav.links{gap:.65rem}nav.links a{font-size:.84rem}}
 .dark .btn-ghost{color:var(--foreground);border-color:var(--border)}
 .dark .hero::after{opacity:.55}
+.nav{max-width:none;width:100%;margin:0}
