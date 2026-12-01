@@ -226,7 +226,7 @@
     focused = true; focusedIdx = idx; introT = 999; idleT = 0;
     var g = markers[idx];
     var target = g.position.clone().normalize();
-    rotYT = -Math.atan2(target.x, target.z) + Math.PI;
+    rotYT = -Math.atan2(target.x, target.z);
     rotXT = Math.max(-0.6, Math.min(1.2, p.lat * Math.PI / 180 * 0.9));
     targetZ = 1.35;
   }
