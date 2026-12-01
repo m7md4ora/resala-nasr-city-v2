@@ -39,7 +39,7 @@ if(fab){
     fab.classList.toggle('away',hit);
   };
   var t=null;
-  window.addEventListener('scroll',function(){if(t)clearTimeout(t);t=setTimeout(avoid,120);},{passive:true});
+  window.addEventListener('scroll',function(){fab.classList.add('moving');if(t)clearTimeout(t);t=setTimeout(function(){fab.classList.remove('moving');avoid();},160);},{passive:true});
   window.addEventListener('resize',function(){if(t)clearTimeout(t);t=setTimeout(avoid,120);});
   window.addEventListener('scroll',upd,{passive:true});upd();setTimeout(avoid,200);
   new MutationObserver(upd).observe(document.body,{attributes:true,attributeFilter:['class']});
