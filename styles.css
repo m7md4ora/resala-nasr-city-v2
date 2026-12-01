@@ -649,3 +649,5 @@ footer.site::before{background:linear-gradient(90deg,var(--red) 0 24%,var(--blue
 .nav{padding:.3rem .9rem}
 @media(max-width:480px){.brand .mark img{height:54px}}
 [data-cat].hide{display:none!important}
+.toast{opacity:0;visibility:hidden}
+.toast.show{opacity:1;visibility:visible}
