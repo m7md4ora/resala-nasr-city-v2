@@ -62,7 +62,7 @@ import re
 def fix_heads(html, path):
     import re
     if path.endswith('news.html'):
-        html=html.replace('</body>','<script src="sheet-news.js?v=39" defer></script>\n</body>',1)
+        html=html.replace('</body>','<script src="sheet-news.js?v=41" defer></script>\n</body>',1)
     if path in ('impact.html','news.html'):
         # no h2 before the first h3 on these pages: expose them as level 2 (visual style unchanged)
         if path=='news.html' or True:

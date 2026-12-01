@@ -96,7 +96,7 @@
     a.appendChild(th); a.appendChild(b);
     return a;
   }
-  var url = 'https://docs.google.com/spreadsheets/d/' + CFG.sheetId + '/gviz/tq?tqx=out:csv&gid=' + CFG.gid;
+  var url = 'https://docs.google.com/spreadsheets/d/' + CFG.sheetId + '/gviz/tq?tqx=out:csv&headers=1&gid=' + CFG.gid;
   var ctl = window.AbortController ? new AbortController() : null;
   var to = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
   fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) {

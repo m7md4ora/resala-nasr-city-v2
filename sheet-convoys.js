@@ -167,7 +167,7 @@
     grid.appendChild(main); grid.appendChild(side); detail.appendChild(grid);
   }
 
-  var url = 'https://docs.google.com/spreadsheets/d/' + CFG.sheetId + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent(CFG.tab);
+  var url = 'https://docs.google.com/spreadsheets/d/' + CFG.sheetId + '/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent(CFG.tab);
   var ctl = window.AbortController ? new AbortController() : null;
   var to = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
   fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) {

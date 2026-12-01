@@ -178,7 +178,7 @@ def footer(active=""):
 </div>
 %s
 <script src="main.js?v=39" defer></script>
-<script src="sheet-convoys.js?v=40" defer></script>
+<script src="sheet-convoys.js?v=41" defer></script>
 </body>
 </html>""" % (SLOGAN, I["fb"], I["ig"], I["yt"], I["tt"], I["pin"], I["phone"], I["mail"], ("" if active == "volunteer" else '<a class="fab" href="volunteer.html" aria-label="تطوع معانا">' + I["heart"] + '<span>تطوع معانا</span></a>'))
 
