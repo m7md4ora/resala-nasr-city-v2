@@ -609,7 +609,7 @@ footer.site::before{background:linear-gradient(90deg,var(--red) 0 24%,var(--blue
 .pv-blue{background:var(--blue)}
 .pv-blue h1,.pv-blue .crumb,.pv-blue .crumb a{color:var(--w)}
 .pv-blue p.lead{color:var(--blue-l)}
-.pv-blue .crumb span{color:var(--on-d)}
+.pv-blue .crumb span{color:var(--w)}
 .pv-blue .art{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:var(--w);box-shadow:none}
 .pv-blue .deco{background:radial-gradient(circle,rgba(255,255,255,.14),transparent 65%)}
 .crumb{color:var(--muted-t)}
