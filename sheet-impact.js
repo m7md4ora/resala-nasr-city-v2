@@ -1,0 +1,168 @@
+/* Resala Nasr City: yearly targets wheel from sheet tabs "التارجتات" and "قوافل السنوات" (read only).
+   التارجتات: السنة | اسم التارجت | وصف | المستفيدون | منشور
+   قوافل السنوات: السنة | الاسم | الفترة | الأثر | نوع | منشور */
+(function () {
+  'use strict';
+  var SHEET = '1qe-QJUxRk4DeXa25UrZ-LMzjyo8DBNop7C5Sunhq0Fg';
+  var wrap = document.getElementById('yr-wheel');
+  if (!wrap || !window.fetch) return;
+  function csv(t) {
+    var rows = [], row = [], f = '', q = false, i, c;
+    for (i = 0; i < t.length; i++) {
+      c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+      else if (c !== '\r') f += c;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  function yes(v) { v = (v || '').trim().toLowerCase(); return v === 'نعم' || v === 'yes' || v === 'y' || v === 'true' || v === '1'; }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function get(tab, cb) {
+    var url = 'https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent(tab);
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 10000);
+    fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.text();
+    }).then(function (t) { clearTimeout(to); cb(csv(t).slice(1), null); })
+      .catch(function (e) { clearTimeout(to); cb(null, e); });
+  }
+
+  var targets = [], convoys = [], cur = 0;
+  var needle = document.getElementById('w-needle'), yearBig = document.getElementById('w-year'), count = document.getElementById('w-count');
+  var tName = document.getElementById('tg-name'), tSub = document.getElementById('tg-sub'), tChip = document.getElementById('tg-chip');
+  var svg = document.getElementById('w-svg');
+
+  function angle(i) { var n = targets.length; return n < 2 ? 0 : -70 + (140 / (n - 1)) * i; }
+  function pos(ang, r) { var a = ang * Math.PI / 180; return [200 + r * Math.sin(a), 190 - r * Math.cos(a)]; }
+
+  function buildSvg() {
+    var ns = 'http://www.w3.org/2000/svg';
+    /* ticks */
+    var ticks = document.getElementById('w-ticks');
+    ticks.textContent = '';
+    for (var a = -75; a <= 75; a += 5) {
+      var p1 = pos(a, 148), p2 = pos(a, a % 15 === 0 ? 136 : 142);
+      var l = document.createElementNS(ns, 'line');
+      l.setAttribute('x1', p1[0]); l.setAttribute('y1', p1[1]);
+      l.setAttribute('x2', p2[0]); l.setAttribute('y2', p2[1]);
+      l.setAttribute('stroke', 'var(--line-2)'); l.setAttribute('stroke-width', a % 15 === 0 ? '2' : '1');
+      ticks.appendChild(l);
+    }
+    /* year labels */
+    var ylab = document.getElementById('w-years');
+    ylab.textContent = '';
+    targets.forEach(function (t, i) {
+      var p = pos(angle(i), 118);
+      var tx = document.createElementNS(ns, 'text');
+      tx.setAttribute('x', p[0]); tx.setAttribute('y', p[1]);
+      tx.setAttribute('text-anchor', 'middle');
+      tx.setAttribute('class', 'w-year' + (i === cur ? ' on' : ''));
+      tx.setAttribute('font-size', '17');
+      tx.textContent = t.year;
+      ylab.appendChild(tx);
+    });
+  }
+  function render() {
+    var t = targets[cur];
+    if (!t) return;
+    needle.style.transform = 'rotate(' + angle(cur) + 'deg)';
+    yearBig.textContent = t.year;
+    count.textContent = 'السنة ' + (cur + 1) + ' من ' + targets.length;
+    Array.prototype.forEach.call(document.querySelectorAll('.w-year'), function (y, i) { y.classList.toggle('on', i === cur); });
+    tName.textContent = t.name || 'قيد التحديث';
+    tSub.textContent = t.desc || 'وصف التارجت قيد التحديث — يُنشر فور اعتماده من الفرع.';
+    tChip.textContent = (t.benef ? t.benef + ' ' : '') + 'مستفيد في القوافل' + (t.benef ? '' : ' — قيد التحديث');
+    renderDetail();
+  }
+  function renderDetail() {
+    var t = targets[cur];
+    var rows = convoys.filter(function (c) { return c.year === t.year; });
+    document.getElementById('td-title').textContent = 'تفاصيل تارجت ' + t.year + (t.name ? ' — ' + t.name : '');
+    document.getElementById('td-sub').textContent = t.name ? '' : 'اسم التارجت قيد التحديث';
+    /* convoys list */
+    var g = document.getElementById('td-list');
+    g.textContent = '';
+    if (!rows.length) g.appendChild(el('p', 'cv-empty', 'قوافل السنة قيد التوثيق.'));
+    rows.forEach(function (r) {
+      var c = el('div', 'tcv');
+      c.appendChild(el('b', '', r.name));
+      var m = el('div', 'm');
+      if (r.period) m.appendChild(el('span', '', 'الفترة: ' + r.period));
+      m.appendChild(el('span', '', 'الأثر: ' + (r.impact || 'قيد التوثيق')));
+      c.appendChild(m);
+      c.appendChild(el('span', 'chip ' + (r.kind === 'كامب' ? 'dark' : 'blue'), r.kind));
+      g.appendChild(c);
+    });
+    /* tiles */
+    document.getElementById('tl-benef').textContent = t.benef ? '+' + t.benef.replace(/\+/g, '') : 'قيد التحديث';
+    document.getElementById('tl-benef').classList.toggle('soon', !t.benef);
+    document.getElementById('tl-convoys').textContent = rows.length ? String(rows.length) : 'قيد التحديث';
+    document.getElementById('tl-convoys').classList.toggle('soon', !rows.length);
+    /* board */
+    var b = document.getElementById('board-sc');
+    b.textContent = '';
+    rows.forEach(function (r) {
+      var c = el('div', 'bcard');
+      var ic = el('span', 'bic');
+      ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        (r.kind === 'كامب'
+          ? '<path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M10 20v-5h4v5"/>'
+          : '<path d="M2 7h11v9H2zM13 10h5l3 3v3h-8"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>') + '</svg>';
+      c.appendChild(ic);
+      c.appendChild(el('b', '', r.name));
+      c.appendChild(el('span', '', r.impact || r.period || ''));
+      b.appendChild(c);
+    });
+    document.getElementById('board').hidden = !rows.length;
+  }
+  function go(d) { cur = Math.min(targets.length - 1, Math.max(0, cur + d)); render(); }
+  document.getElementById('w-prev').addEventListener('click', function () { go(1); });
+  document.getElementById('w-next').addEventListener('click', function () { go(-1); });
+  wrap.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(-1); }
+  });
+  /* drag */
+  var drag = false;
+  function angFromEvent(e) {
+    var r = svg.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width * 400 - 200;
+    var y = (e.clientY - r.top) / r.height * 210 - 190;
+    return Math.atan2(x, -y) * 180 / Math.PI;
+  }
+  function nearest(a) {
+    var best = 0, bd = 999;
+    targets.forEach(function (t, i) { var d = Math.abs(angle(i) - a); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  svg.addEventListener('pointerdown', function (e) { drag = true; svg.setPointerCapture(e.pointerId); var c = nearest(angFromEvent(e)); if (c !== cur) { cur = c; render(); } });
+  svg.addEventListener('pointermove', function (e) { if (!drag) return; var c = nearest(angFromEvent(e)); if (c !== cur) { cur = c; render(); } });
+  svg.addEventListener('pointerup', function () { drag = false; });
+  svg.addEventListener('pointercancel', function () { drag = false; });
+  document.getElementById('tg-btn').addEventListener('click', function () {
+    document.getElementById('tdet').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  var bs = document.getElementById('board-sc');
+  document.getElementById('bd-prev').addEventListener('click', function () { bs.scrollBy({ left: 230, behavior: 'smooth' }); });
+  document.getElementById('bd-next').addEventListener('click', function () { bs.scrollBy({ left: -230, behavior: 'smooth' }); });
+
+  get('التارجتات', function (trows, e1) {
+    get('قوافل السنوات', function (crows, e2) {
+      if (e1 || !trows) { wrap.innerHTML = '<p class="cv-empty">تعذر تحميل الإحصائيات الآن.</p>'; return; }
+      targets = trows.map(function (c) { return { year: (c[0] || '').trim(), name: (c[1] || '').trim(), desc: (c[2] || '').trim(), benef: (c[3] || '').trim(), pub: yes(c[4]) }; })
+        .filter(function (t) { return t.year && t.pub; })
+        .sort(function (a, b) { return b.year.localeCompare(a.year); });
+      convoys = (crows || []).map(function (c) { return { year: (c[0] || '').trim(), name: (c[1] || '').trim(), period: (c[2] || '').trim(), impact: (c[3] || '').trim(), kind: (c[4] || '').trim() || 'قافلة', pub: yes(c[5]) }; })
+        .filter(function (c) { return c.year && c.name && c.pub; });
+      if (!targets.length) { wrap.innerHTML = '<p class="cv-empty">الإحصائيات السنوية قيد التحديث.</p>'; return; }
+      cur = 0;
+      buildSvg();
+      render();
+    });
+  });
+})();
