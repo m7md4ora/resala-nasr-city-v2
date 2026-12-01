@@ -6,7 +6,7 @@
   var ov = null, built = false, renderer = null, scene = null, camera = null, raf = 0;
   var globeGroup = null, pointsGroup = null, raycaster = null, pointer = null;
   var markers = [], introT = 0, reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var targetZ = 7.5, fullZ = 3.4, egyptZ = 2.0, focused = false, dragging = false, idleT = 0, rotYT = 0, rotXT = 0.35, introPhase = 0;
+  var targetZ = 6.0, fullZ = 3.4, egyptZ = 2.0, focused = false, focusedIdx = -1, dragging = false, idleT = 0, rotYT = 0, rotXT = 0.35, introPhase = 0;
   var TEX = 'https://unpkg.com/three-globe@2.31.1/example/img/';
 
   function loadScript(src, cb) {
@@ -98,8 +98,8 @@
     var aspect = W / H;
     fullZ = Math.min(5.2, Math.max(3.2, 1.25 / (Math.tan(22.5 * Math.PI / 180) * aspect)));
     camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 100);
-    camera.position.set(0, 0, reduced ? fullZ : 8.5);
-    targetZ = reduced ? egyptZ : 8.5;
+    camera.position.set(0, 0, reduced ? fullZ : 6.0);
+    targetZ = reduced ? egyptZ : 6.0;
     introT = reduced ? 999 : 0;
 
     globeGroup = new THREE.Group(); scene.add(globeGroup);
@@ -153,8 +153,9 @@
       cx.shadowColor = 'rgba(0,0,0,.8)'; cx.shadowBlur = 10; cx.fillStyle = '#ffffff';
       cx.fillText(p.gov, 128, 42);
       var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: true }));
-      sp.scale.set(0.42, 0.13, 1);
-      sp.position.set(0, 0.075, 0);
+      sp.scale.set(0.34, 0.106, 1);
+      sp.position.set(0, 0.085, 0);
+      sp.material.opacity = 0;
       g.add(sp);
       g.userData = { idx: idx, gov: p.gov, halo: halo, label: sp };
       g.visible = reduced;
@@ -222,7 +223,7 @@
     card.querySelector('.gl-c2').textContent = 'القرى والمناطق: ' + (p.villages != null ? p.villages : (meta.pending || 'قيد التحديث'));
     card.querySelector('.gl-c3').textContent = 'إجمالي المستفيدين: ' + (p.beneficiaries != null ? p.beneficiaries : (meta.pending || 'قيد التحديث'));
     card.classList.add('show');
-    focused = true; introT = 999; idleT = 0;
+    focused = true; focusedIdx = idx; introT = 999; idleT = 0;
     var g = markers[idx];
     var target = g.position.clone().normalize();
     rotYT = -Math.atan2(target.x, target.z) + Math.PI;
@@ -232,7 +233,7 @@
 
   function resetView() {
     ov.querySelector('.gl-card').classList.remove('show');
-    focused = false; idleT = 0;
+    focused = false; focusedIdx = -1; idleT = 0;
     rotYT = -(31 + 180) * Math.PI / 180 + Math.PI / 2;
     rotXT = 0.45;
     targetZ = egyptZ;
@@ -242,19 +243,19 @@
     raf = requestAnimationFrame(animate);
     if (!renderer) return;
     if (introT < 999) {
-      introT += 0.022;
-      var t = Math.min(introT / 1.1, 1);
-      targetZ = 8.5 - (8.5 - egyptZ) * t;
-      markers.forEach(function (g, i) { g.visible = t * 1.1 > 0.12 + i * 0.1; });
+      introT += 0.03;
+      var t = Math.min(introT / 0.8, 1);
+      targetZ = 6.0 - (6.0 - egyptZ) * t;
+      markers.forEach(function (g, i) { g.visible = t > 0.1 + i * 0.08; });
       if (t >= 1) { introT = 999; idleT = 0; }
     } else if (!reduced && !dragging && !focused) {
       idleT += 1;
       if (idleT > 120) rotYT += 0.0006;
     }
     if (!reduced) {
-      globeGroup.rotation.y += (rotYT - globeGroup.rotation.y) * 0.07;
-      globeGroup.rotation.x += (rotXT - globeGroup.rotation.x) * 0.07;
-      camera.position.z += (targetZ - camera.position.z) * 0.06;
+      globeGroup.rotation.y += (rotYT - globeGroup.rotation.y) * 0.14;
+      globeGroup.rotation.x += (rotXT - globeGroup.rotation.x) * 0.14;
+      camera.position.z += (targetZ - camera.position.z) * 0.12;
     } else {
       globeGroup.rotation.y = rotYT;
       globeGroup.rotation.x = rotXT;
@@ -263,7 +264,7 @@
     var pulse = 0.22 + Math.abs(Math.sin(Date.now() * 0.003)) * 0.14;
     markers.forEach(function (g) {
       if (g.userData.halo) g.userData.halo.material.opacity = reduced ? 0.28 : pulse;
-      if (g.userData.label) { g.userData.label.material.opacity = Math.max(0, Math.min(1, (egyptZ + 0.6 - camera.position.z))); }
+      if (g.userData.label) { g.userData.label.material.opacity += (((focusedIdx === g.userData.idx) ? 1 : 0) - g.userData.label.material.opacity) * 0.15; }
     });
     renderer.render(scene, camera);
   }
