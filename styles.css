@@ -437,7 +437,7 @@ h1,h2,h3,h4{text-wrap:balance}
 /* floating pill header */
 header.site{position:sticky;top:10px;z-index:100;width:min(var(--container),94%);margin:10px auto 0;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 10px 30px rgba(11,49,84,.08)}
 header.site.scrolled{border-color:var(--line-2);box-shadow:0 14px 36px rgba(11,49,84,.14)}
-header.site .container{width:100%}
+header.site .container{width:auto;max-width:none;margin:0;box-sizing:border-box}
 .nav{padding:.5rem .9rem;gap:.8rem}
 .brand .mark{width:44px;height:44px;border-radius:50%;background:var(--blue)}
 .brand .bt b{font-weight:800;font-size:1rem}
@@ -636,3 +636,6 @@ footer.site::before{background:linear-gradient(90deg,var(--red) 0 24%,var(--blue
   .ecg path{stroke-dashoffset:0}
   .reveal-img .ph{clip-path:none}
 }
+.big-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+.big .num{overflow-wrap:anywhere}
+@media(max-width:720px){.big-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.big{padding:1.1rem .6rem}.big .num{font-size:1.6rem}}
