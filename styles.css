@@ -783,3 +783,11 @@ footer.site :focus-visible,.join :focus-visible,.pv-dark :focus-visible,.nc-band
 .h-media .cf1{bottom:-14px}
 .h-media .h-sub{bottom:-28px}
 @media(max-width:560px){.h-media .h-sub{bottom:-22px}}
+
+@media(max-width:560px){
+  .h-media{display:flex;flex-direction:column;gap:.9rem}
+  .h-media .main{order:0}
+  .h-media .card-float{position:static;order:1;width:100%}
+  .h-media .cf2{order:1}.h-media .cf1{order:2}
+  .h-media .h-sub{display:none}
+}
