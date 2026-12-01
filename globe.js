@@ -66,8 +66,26 @@
     if (ov) { ov.querySelector('.gl-fallback').classList.add('show'); ov.querySelector('.gl-skip').style.display = 'none'; }
   }
 
+  function loadVillages() {
+    try {
+      var SHEET = '1qe-QJUxRk4DeXa25UrZ-LMzjyo8DBNop7C5Sunhq0Fg';
+      fetch('https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tqx=out:csv&headers=1&sheet=' + encodeURIComponent('الأماكن'))
+        .then(function (r) { return r.text(); })
+        .then(function (txt) {
+          var rows = txt.split('\n').map(function (l) {
+            return l.split(',').map(function (c) { return c.replace(/^"|"$/g, '').trim(); });
+          });
+          (window.GLOBE_PLACES || []).forEach(function (p) {
+            var row = rows.find(function (r) { return r[0] === p.gov; });
+            if (row && row[3]) p.villageList = row[3].split('،').map(function (v) { return v.trim(); }).filter(Boolean);
+          });
+        }).catch(function () {});
+    } catch (e) {}
+  }
+
   function open() {
     build();
+    loadVillages();
     ov.classList.add('open');
     document.body.style.overflow = 'hidden';
     if (!webglOK()) { showFallback(); return; }
@@ -142,9 +160,9 @@
       var pos = llToV3(sLat, sLng, 1.01);
       p._lat = sLat;
       g.position.copy(pos);
-      var dot = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 12), new THREE.MeshBasicMaterial({ color: 0x7ec4ff }));
+      var dot = new THREE.Mesh(new THREE.SphereGeometry(0.007, 12, 12), new THREE.MeshBasicMaterial({ color: 0x9edcff }));
       g.add(dot);
-      var halo = new THREE.Mesh(new THREE.SphereGeometry(0.034, 12, 12), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.28 }));
+      var halo = new THREE.Mesh(new THREE.SphereGeometry(0.014, 12, 12), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.16 }));
       g.add(halo);
       var hit = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 8), new THREE.MeshBasicMaterial({ visible: false }));
       g.add(hit);
@@ -161,7 +179,7 @@
       cx.fillText(p.gov, 128, 42);
       var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: true }));
       sp.scale.set(0.05, 0.0156, 1);
-      sp.position.set(0, 0.04, 0);
+      sp.position.set(0, 0.055, 0);
       sp.material.opacity = 0;
       g.add(sp);
       g.userData = { idx: idx, gov: p.gov, halo: halo, label: sp };
@@ -232,10 +250,36 @@
     card.classList.add('show');
     focused = true; focusedIdx = idx; introT = 999; idleT = 0;
     var g = markers[idx];
+    /* أسماء القرى الموثقة فقط (من تبويب الأماكن) */
+    markers.forEach(function (m) {
+      if (m.userData.vlabels) m.userData.vlabels.forEach(function (v) { v.visible = false; });
+    });
+    var vl = (p.villageList || []);
+    if (!g.userData.vlabels && vl.length) {
+      g.userData.vlabels = vl.map(function (vname, k) {
+        var cv2 = document.createElement('canvas'); cv2.width = 256; cv2.height = 64;
+        var cx2 = cv2.getContext('2d');
+        cx2.font = '700 40px Cairo, Arial, sans-serif'; cx2.textAlign = 'center'; cx2.textBaseline = 'middle';
+        var tw2 = cx2.measureText(vname).width;
+        cx2.fillStyle = 'rgba(6,17,34,.72)';
+        cx2.beginPath();
+        if (cx2.roundRect) cx2.roundRect(128 - tw2 / 2 - 12, 10, tw2 + 24, 44, 22); else cx2.rect(128 - tw2 / 2 - 12, 10, tw2 + 24, 44);
+        cx2.fill();
+        cx2.fillStyle = '#bfe3ff';
+        cx2.fillText(vname, 128, 34);
+        var sp2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv2), transparent: true, depthTest: true }));
+        sp2.scale.set(0.05, 0.0125, 1);
+        sp2.position.set((k % 2 ? 0.075 : -0.075), 0.02 + Math.floor(k / 2) * 0.028, 0);
+        sp2.visible = false;
+        g.add(sp2);
+        return sp2;
+      });
+    }
+    if (g.userData.vlabels) g.userData.vlabels.forEach(function (v) { v.visible = true; });
     var target = g.position.clone().normalize();
     rotYT = -Math.atan2(target.x, target.z);
     rotXT = Math.max(-0.6, Math.min(1.2, p._lat * Math.PI / 180 * 0.85));
-    targetZ = 1.45;
+    targetZ = 1.75;
   }
 
   function resetView() {
