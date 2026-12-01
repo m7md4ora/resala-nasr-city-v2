@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://m7md4ora.github.io/resala-nasr-city-v2/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="preload" href="cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=6">
 
 </head>
 <body>
@@ -26,11 +27,11 @@
 <header class="site">
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="قوافل طبية رسالة – فرع مدينة نصر">
-      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+      <span class="mark" style="color:var(--w)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
       <span class="bt"><b>قوافل طبية رسالة</b><span>فرع مدينة نصر</span></span>
     </a>
     <nav class="links" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="volunteer.html">تطوّع معنا</a><a href="donate.html" class="active">تبرع</a><a href="partners.html">شراكات</a><a href="impact.html">أرقامنا</a><a href="news.html">أخبارنا</a><a href="about.html">عن الفرع</a></nav>
-    <a class="btn btn-red btn-sm" href="donate.html">تبرع الآن</a>
+    <a class="btn btn-blue btn-sm btn-vol" href="volunteer.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg> تطوّع معنا</a>
     <button class="burger" data-menu="open" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -39,15 +40,19 @@
   <div class="panel">
     <button class="x" data-menu="close" aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <a href="index.html">الرئيسية</a><a href="volunteer.html">تطوّع معنا</a><a href="donate.html" class="active">تبرع</a><a href="partners.html">شراكات</a><a href="impact.html">أرقامنا</a><a href="news.html">أخبارنا</a><a href="about.html">عن الفرع</a><a href="gallery.html">معرض الصور</a>
-    <a class="btn btn-red" href="donate.html">تبرع الآن</a>
+    <a class="btn btn-blue" href="volunteer.html">تطوّع معنا</a>
+    <a class="btn btn-ghost" href="donate.html">تبرع الآن</a>
   </div>
 </div>
-<main id="main"><section class="p-hero">
-  <div class="deco"></div><div class="deco2"></div>
+<main id="main"><section class="p-hero pv-dark">
+  <div class="deco"></div>
   <div class="container">
-    <nav class="crumb" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span>/</span>تبرع</nav>
-    <h1>تبرعك يصل إلى قافلة</h1>
-    <p class="lead">كل تبرع يتحول إلى كشف وتحليل ودواء لمن يحتاج إليه. نعرض التفاصيل والأرقام بشفافية.</p>
+    <div class="txt">
+      <nav class="crumb" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span>/</span>تبرع</nav>
+      <h1>تبرعك يصل إلى قافلة</h1>
+      <p class="lead">كل تبرع يتحول إلى كشف وتحليل ودواء لمن يحتاج إليه. نعرض التفاصيل والأرقام بشفافية.</p>
+    </div>
+    <div class="art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg></div>
   </div>
 </section><section><div class="container" style="max-width:920px">
       <div class="s-head center rv"><div><span class="kick">ساهم</span><h2>اختر نوع التبرع</h2></div></div>
@@ -75,11 +80,11 @@
 </section></main><footer class="site">
   <div class="container f-g">
     <div class="f-brand">
-      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
       <b>قوافل طبية رسالة – فرع مدينة نصر</b>
       <p>إيد في إيد لإنقاذ حياة مريض — منظومة شبابية تطوعية تقدم الرعاية الطبية والتوعية الصحية للمجتمع.</p>
       <div class="social">
-        <a href="#" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14 8.5V7a1 1 0 0 1 1-1h1.5V3H14a4 4 0 0 0-4 4v1.5H8V12h2v9h4v-9h2.2l.8-3.5z"/></svg></a>
+        <a href="https://www.facebook.com/MedicalConvoys.NasrCity/" target="_blank" rel="noopener" aria-label="فيسبوك (الصفحة الرسمية)"><svg viewBox="0 0 24 24"><path d="M14 8.5V7a1 1 0 0 1 1-1h1.5V3H14a4 4 0 0 0-4 4v1.5H8V12h2v9h4v-9h2.2l.8-3.5z"/></svg></a>
         <a href="#" aria-label="إنستجرام"><svg viewBox="0 0 24 24"><path d="M12 8.6A3.4 3.4 0 1 0 12 15.4 3.4 3.4 0 0 0 12 8.6Zm0-2A5.4 5.4 0 1 1 12 17.4 5.4 5.4 0 0 1 12 6.6Zm6.9-.3a1.26 1.26 0 1 1-2.52 0 1.26 1.26 0 0 1 2.52 0ZM12 4.2c2.5 0 2.8 0 3.8.06a5.2 5.2 0 0 1 1.8.33 3.1 3.1 0 0 1 1.8 1.8c.22.56.3 1.14.33 1.8.05 1 .06 1.3.06 3.8s0 2.8-.06 3.8a5.2 5.2 0 0 1-.33 1.8 3.1 3.1 0 0 1-1.8 1.8c-.56.22-1.14.3-1.8.33-1 .05-1.3.06-3.8.06s-2.8 0-3.8-.06a5.2 5.2 0 0 1-1.8-.33 3.1 3.1 0 0 1-1.8-1.8 5.2 5.2 0 0 1-.33-1.8c-.05-1-.06-1.3-.06-3.8s0-2.8.06-3.8a5.2 5.2 0 0 1 .33-1.8 3.1 3.1 0 0 1 1.8-1.8c.56-.22 1.14-.3 1.8-.33 1-.05 1.3-.06 3.8-.06M12 2.5c-2.6 0-2.9 0-3.9.06a6.9 6.9 0 0 0-2.3.43 4.9 4.9 0 0 0-2.8 2.8 6.9 6.9 0 0 0-.43 2.3C2.5 9.1 2.5 9.4 2.5 12s0 2.9.06 3.9c.08.84.22 1.6.43 2.3a4.9 4.9 0 0 0 2.8 2.8c.72.2 1.47.35 2.3.43 1 .05 1.3.06 3.9.06s2.9 0 3.9-.06a6.9 6.9 0 0 0 2.3-.43 4.9 4.9 0 0 0 2.8-2.8c.2-.72.35-1.47.43-2.3.05-1 .06-1.3.06-3.9s0-2.9-.06-3.9a6.9 6.9 0 0 0-.43-2.3 4.9 4.9 0 0 0-2.8-2.8 6.9 6.9 0 0 0-2.3-.43C14.9 2.5 14.6 2.5 12 2.5Z"/></svg></a>
         <a href="#" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.9C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.9A27.3 27.3 0 0 0 2 12a27.3 27.3 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.9c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.9A27.3 27.3 0 0 0 22 12a27.3 27.3 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2Z"/></svg></a>
         <a href="#" aria-label="تيك توك"><svg viewBox="0 0 24 24"><path d="M16.5 3a4.7 4.7 0 0 0 4 4.6v3a7.7 7.7 0 0 1-4-1.2v5.4a5.6 5.6 0 1 1-5.6-5.6c.3 0 .7 0 1 .1v3.1a2.6 2.6 0 1 0 1.6 2.4V3h3Z"/></svg></a>
@@ -125,7 +130,7 @@
     <div class="lb-cap"><span></span><b>محتوى تجريبي</b></div>
   </div>
 </div>
-<a class="fab" href="volunteer.html" aria-label="تطوع معانا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg><span>تطوع<br>معانا</span></a>
-<script src="main.js?v=5"></script>
+<a class="fab" href="volunteer.html" aria-label="تطوع معانا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-3.5 6.9-8.5 10.9Z"/></svg><span>تطوع معانا</span></a>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>

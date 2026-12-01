@@ -9,12 +9,22 @@ if(hdr){var onS=function(){hdr.classList.toggle('scrolled',window.scrollY>8)};wi
 
 /* mobile menu */
 var mm=document.querySelector('.m-menu');
-function mmOpen(o){if(!mm)return;mm.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';}
+function mmOpen(o){if(!mm)return;mm.classList.toggle('open',o);mm.setAttribute('aria-hidden',o?'false':'true');document.body.style.overflow=o?'hidden':'';document.body.classList.toggle('menu-open',o);var bb=document.querySelector('.burger');if(bb){bb.setAttribute('aria-expanded',o?'true':'false');if(!o&&document.activeElement&&mm.contains(document.activeElement))bb.focus();}if(o){var f=mm.querySelector('.x');if(f)f.focus();}}
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-menu]');if(b){mmOpen(b.getAttribute('data-menu')==='open');}
-  if(mm&&mm.classList.contains('open')&&e.target.classList.contains('scrim'))mmOpen(false);
+  if(mm&&mm.classList.contains('open')&&(e.target.classList.contains('scrim')||e.target.closest('.panel a')))mmOpen(false);
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){mmOpen(false);lbClose();}});
+
+/* floating volunteer button: shows after the hero, hides near the footer or when the menu is open */
+var fab=document.querySelector('.fab'),ftr=document.querySelector('footer.site');
+if(fab){
+  var nearFooter=false;
+  var upd=function(){fab.classList.toggle('show',window.scrollY>520&&!nearFooter&&!document.body.classList.contains('menu-open'));};
+  if('IntersectionObserver' in window&&ftr){new IntersectionObserver(function(en){nearFooter=en[0].isIntersecting;upd();},{rootMargin:'0px 0px 60px 0px'}).observe(ftr);}
+  window.addEventListener('scroll',upd,{passive:true});upd();
+  new MutationObserver(upd).observe(document.body,{attributes:true,attributeFilter:['class']});
+}
 
 /* reveal on scroll */
 var rv=document.querySelectorAll('.rv');
