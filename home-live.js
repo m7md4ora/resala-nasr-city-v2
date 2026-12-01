@@ -90,7 +90,7 @@
       if (!names.length) return;
       cbox.textContent = '';
       names.forEach(function (r, k) {
-        var a = el('a', 'pl rv d' + (k % 3 + 1));
+        var a = el('a', 'pl');
         a.href = 'committees.html';
         a.appendChild(el('i', '', String(k + 1)));
         a.appendChild(document.createTextNode(r.n));
