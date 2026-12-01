@@ -65,6 +65,17 @@
         wi.appendChild(wa); list.appendChild(wi);
       }
     }
+    document.querySelectorAll('[data-set]').forEach(function (el) {
+      var k = el.getAttribute('data-set'), v = (S[k] || '').trim();
+      if (!v) return;
+      var a = null;
+      if (k === 'phone') { var d = digits(v); if (d) { a = document.createElement('a'); a.href = 'tel:' + d; a.setAttribute('dir', 'ltr'); a.textContent = v; } }
+      else if (k === 'whatsapp') { var w = digits(v).replace(/^\+/, ''); if (/^\d{8,15}$/.test(w)) { a = document.createElement('a'); a.href = 'https://wa.me/' + w; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'راسلنا على واتساب'; } }
+      else if (k === 'email') { if (/^[^\s@<>"\']+@[^\s@<>"\']+$/.test(v)) { a = document.createElement('a'); a.href = 'mailto:' + v; a.textContent = v; } }
+      else if (k === 'address') { el.textContent = v; return; }
+      else if (okUrl(v)) { a = document.createElement('a'); a.href = v; a.target = '_blank'; a.rel = 'noopener'; a.textContent = v; }
+      if (a) { el.textContent = ''; el.appendChild(a); }
+    });
     if (social) {
       var fb = social.querySelector('a');
       if (fb && okUrl(S.facebook || '')) fb.href = S.facebook;
