@@ -651,3 +651,9 @@ footer.site::before{background:linear-gradient(90deg,var(--red) 0 24%,var(--blue
 [data-cat].hide{display:none!important}
 .toast{opacity:0;visibility:hidden}
 .toast.show{opacity:1;visibility:visible}
+/* QA round: keep branch name visible on small screens */
+@media(max-width:480px){.brand .bt span{display:block;font-size:.64rem;line-height:1.2}.brand .bt b{font-size:.88rem}.brand .mark img{height:44px}.brand{gap:.5rem}}
+/* QA round: DEMO badge must never be clipped by floating cards */
+.ph .demo-tag{z-index:6}
+/* QA round: floating button never covers interactive elements */
+.fab.away{opacity:0;visibility:hidden;pointer-events:none}
