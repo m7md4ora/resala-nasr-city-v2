@@ -26,8 +26,9 @@ if(fab){
     document.querySelectorAll('.cta,.join,form,.amts,.dn-box').forEach(function(z){zio.observe(z);});}
   var avoid=function(){
     if(!fab.classList.contains('show')){fab.classList.remove('away');return;}
-    var r=fab.getBoundingClientRect(),hit=false;
-    var pts=[[r.left+6,r.top+6],[r.right-6,r.top+6],[r.left+6,r.bottom-6],[r.right-6,r.bottom-6],[r.left+r.width/2,r.top+r.height/2]];
+    var r=fab.getBoundingClientRect(),hit=false,pts=[];
+    for(var px=r.left+2;px<=r.right-2;px+=14){for(var py=r.top+2;py<=r.bottom-2;py+=12){pts.push([px,py]);}}
+    pts.push([r.right-2,r.bottom-2],[r.left+2,r.bottom-2],[r.right-2,r.top+2]);
     for(var i=0;i<pts.length&&!hit;i++){
       var els=document.elementsFromPoint(pts[i][0],pts[i][1]);
       for(var j=0;j<els.length;j++){var el=els[j];
