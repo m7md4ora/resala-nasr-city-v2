@@ -6,6 +6,7 @@
   var ov = null, built = false, renderer = null, scene = null, camera = null, raf = 0;
   var globeGroup = null, pointsGroup = null, raycaster = null, pointer = null;
   var markers = [], introT = 0, reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targetZ = 7.5, fullZ = 3.4, egyptZ = 2.0, focused = false, dragging = false, idleT = 0, rotYT = 0, rotXT = 0.35, introPhase = 0;
   var TEX = 'https://unpkg.com/three-globe@2.31.1/example/img/';
 
   function loadScript(src, cb) {
@@ -30,6 +31,7 @@
       '</div>' +
       '<button class="gl-skip" type="button">تخطي المقدمة</button>' +
       '<div class="gl-stage"></div>' +
+      '<div class="gl-chips" role="group" aria-label="المحافظات"></div>' +
       '<div class="gl-card"><h3></h3><p class="gl-c1"></p><p class="gl-c2"></p><p class="gl-c3"></p><button class="gl-back" type="button">عودة للعرض العام</button></div>' +
       '<div class="gl-fallback"><h3>' + (meta.title || '') + '</h3><p>' + (meta.subtitle || '') + '</p><ul></ul><p style="color:#8fb8d8;font-size:12px">الأرقام التفصيلية: ' + (meta.pending || 'قيد التحديث') + '</p></div>';
     document.body.appendChild(ov);
@@ -38,8 +40,13 @@
     ov.querySelector('.gl-skip').addEventListener('click', function () { introT = 999; });
     document.addEventListener('keydown', onKey);
     var fb = ov.querySelector('.gl-fallback ul');
-    (window.GLOBE_PLACES || []).forEach(function (p) {
+    var chips = ov.querySelector('.gl-chips');
+    (window.GLOBE_PLACES || []).forEach(function (p, i) {
       var li = document.createElement('li'); li.textContent = p.gov; fb.appendChild(li);
+      var ch = document.createElement('button');
+      ch.type = 'button'; ch.className = 'gl-chip'; ch.textContent = p.gov;
+      ch.addEventListener('click', function () { focusPlace(i); });
+      chips.appendChild(ch);
     });
   }
 
@@ -88,8 +95,11 @@
     renderer.setSize(W, H);
     stage.appendChild(renderer.domElement);
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 100);
-    camera.position.set(0, 0.6, reduced ? 3.1 : 7.5);
+    var aspect = W / H;
+    fullZ = Math.min(5.2, Math.max(3.2, 1.25 / (Math.tan(22.5 * Math.PI / 180) * aspect)));
+    camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 100);
+    camera.position.set(0, 0, reduced ? fullZ : 8.5);
+    targetZ = reduced ? egyptZ : 8.5;
     introT = reduced ? 999 : 0;
 
     globeGroup = new THREE.Group(); scene.add(globeGroup);
@@ -130,18 +140,32 @@
       var g = new THREE.Group();
       var pos = llToV3(p.lat, p.lng, 1.01);
       g.position.copy(pos);
-      var dot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), new THREE.MeshBasicMaterial({ color: 0x7ec4ff }));
+      var dot = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 12), new THREE.MeshBasicMaterial({ color: 0x7ec4ff }));
       g.add(dot);
-      var halo = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 12), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.28 }));
+      var halo = new THREE.Mesh(new THREE.SphereGeometry(0.034, 12, 12), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.28 }));
       g.add(halo);
-      g.userData = { idx: idx, gov: p.gov, halo: halo };
+      var hit = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 8), new THREE.MeshBasicMaterial({ visible: false }));
+      g.add(hit);
+      /* اسم المحافظة */
+      var cv = document.createElement('canvas'); cv.width = 256; cv.height = 80;
+      var cx = cv.getContext('2d');
+      cx.font = '700 44px Cairo, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      cx.shadowColor = 'rgba(0,0,0,.8)'; cx.shadowBlur = 10; cx.fillStyle = '#ffffff';
+      cx.fillText(p.gov, 128, 42);
+      var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: true }));
+      sp.scale.set(0.42, 0.13, 1);
+      sp.position.set(0, 0.075, 0);
+      g.add(sp);
+      g.userData = { idx: idx, gov: p.gov, halo: halo, label: sp };
       g.visible = reduced;
       pointsGroup.add(g); markers.push(g);
     });
 
     /* وجه الكرة نحو مصر */
-    globeGroup.rotation.y = -(31 + 180) * Math.PI / 180 + Math.PI / 2;
-    globeGroup.rotation.x = 0.35;
+    rotYT = -(31 + 180) * Math.PI / 180 + Math.PI / 2;
+    rotXT = 0.45;
+    globeGroup.rotation.y = rotYT - 1.6;
+    globeGroup.rotation.x = rotXT;
 
     /* تفاعل */
     raycaster = new THREE.Raycaster(); pointer = new THREE.Vector2();
@@ -149,14 +173,22 @@
     renderer.domElement.addEventListener('pointermove', onMove);
     window.addEventListener('resize', onResize);
 
-    var dragX = 0, dragging = false, lastX = 0;
-    function onDown(e) { dragging = true; lastX = e.clientX; dragX = 0; }
+    var dragX = 0, lastX = 0, lastY = 0;
+    function onDown(e) { dragging = true; idleT = 0; lastX = e.clientX; lastY = e.clientY; dragX = 0; }
     function onMove(e) {
-      if (dragging) { var dx = e.clientX - lastX; lastX = e.clientX; dragX += Math.abs(dx); globeGroup.rotation.y += dx * 0.005; }
+      if (!dragging) return;
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      dragX += Math.abs(dx) + Math.abs(dy);
+      globeGroup.rotation.y += dx * 0.006;
+      rotYT = globeGroup.rotation.y;
+      rotXT = Math.max(-0.6, Math.min(1.2, rotXT + dy * 0.003));
+      globeGroup.rotation.x = rotXT;
+      idleT = 0;
     }
     renderer.domElement.addEventListener('pointerup', function (e) {
       dragging = false;
-      if (dragX < 6) pick(e);
+      if (dragX < 8) pick(e);
     });
     function onResize() {
       var s = ov.querySelector('.gl-stage'); if (!renderer) return;
@@ -175,40 +207,64 @@
     var hits = raycaster.intersectObjects(pointsGroup.children, true);
     if (hits.length) {
       var g = hits[0].object.parent;
-      var p = (window.GLOBE_PLACES || [])[g.userData.idx];
-      var meta = window.GLOBE_META || {};
-      var card = ov.querySelector('.gl-card');
-      card.querySelector('h3').textContent = p.gov;
-      card.querySelector('.gl-c1').textContent = 'عدد القوافل: ' + (p.convoys != null ? p.convoys : (meta.pending || 'قيد التحديث'));
-      card.querySelector('.gl-c2').textContent = 'القرى والمناطق: ' + (p.villages != null ? p.villages : (meta.pending || 'قيد التحديث'));
-      card.querySelector('.gl-c3').textContent = 'إجمالي المستفيدين: ' + (p.beneficiaries != null ? p.beneficiaries : (meta.pending || 'قيد التحديث'));
-      card.classList.add('show');
-      /* توجه بالكاميرا نحو المحافظة */
-      var target = g.position.clone().normalize();
-      globeGroup.rotation.y = -Math.atan2(target.x, target.z) + Math.PI;
+      while (g && g.userData.idx == null) g = g.parent;
+      if (g) focusPlace(g.userData.idx);
     }
+  }
+
+  function focusPlace(idx) {
+    if (!pointsGroup) return;
+    var p = (window.GLOBE_PLACES || [])[idx];
+    var meta = window.GLOBE_META || {};
+    var card = ov.querySelector('.gl-card');
+    card.querySelector('h3').textContent = p.gov;
+    card.querySelector('.gl-c1').textContent = 'عدد القوافل: ' + (p.convoys != null ? p.convoys : (meta.pending || 'قيد التحديث'));
+    card.querySelector('.gl-c2').textContent = 'القرى والمناطق: ' + (p.villages != null ? p.villages : (meta.pending || 'قيد التحديث'));
+    card.querySelector('.gl-c3').textContent = 'إجمالي المستفيدين: ' + (p.beneficiaries != null ? p.beneficiaries : (meta.pending || 'قيد التحديث'));
+    card.classList.add('show');
+    focused = true; introT = 999; idleT = 0;
+    var g = markers[idx];
+    var target = g.position.clone().normalize();
+    rotYT = -Math.atan2(target.x, target.z) + Math.PI;
+    rotXT = Math.max(-0.6, Math.min(1.2, p.lat * Math.PI / 180 * 0.9));
+    targetZ = 1.35;
   }
 
   function resetView() {
     ov.querySelector('.gl-card').classList.remove('show');
-    globeGroup.rotation.y = -(31 + 180) * Math.PI / 180 + Math.PI / 2;
-    globeGroup.rotation.x = 0.35;
+    focused = false; idleT = 0;
+    rotYT = -(31 + 180) * Math.PI / 180 + Math.PI / 2;
+    rotXT = 0.45;
+    targetZ = egyptZ;
   }
 
   function animate() {
     raf = requestAnimationFrame(animate);
     if (!renderer) return;
     if (introT < 999) {
-      introT += 0.014;
-      var t = Math.min(introT / 2.2, 1);
-      camera.position.z = 7.5 - (7.5 - 3.1) * t;
-      markers.forEach(function (g, i) { g.visible = t * 2.2 > 0.6 + i * 0.25; });
-      if (t >= 1) introT = 999;
-    } else if (!reduced) {
-      globeGroup.rotation.y += 0.0009;
+      introT += 0.022;
+      var t = Math.min(introT / 1.1, 1);
+      targetZ = 8.5 - (8.5 - egyptZ) * t;
+      markers.forEach(function (g, i) { g.visible = t * 1.1 > 0.12 + i * 0.1; });
+      if (t >= 1) { introT = 999; idleT = 0; }
+    } else if (!reduced && !dragging && !focused) {
+      idleT += 1;
+      if (idleT > 120) rotYT += 0.0006;
+    }
+    if (!reduced) {
+      globeGroup.rotation.y += (rotYT - globeGroup.rotation.y) * 0.07;
+      globeGroup.rotation.x += (rotXT - globeGroup.rotation.x) * 0.07;
+      camera.position.z += (targetZ - camera.position.z) * 0.06;
+    } else {
+      globeGroup.rotation.y = rotYT;
+      globeGroup.rotation.x = rotXT;
+      camera.position.z = targetZ;
     }
     var pulse = 0.22 + Math.abs(Math.sin(Date.now() * 0.003)) * 0.14;
-    markers.forEach(function (g) { if (g.userData.halo) g.userData.halo.material.opacity = reduced ? 0.28 : pulse; });
+    markers.forEach(function (g) {
+      if (g.userData.halo) g.userData.halo.material.opacity = reduced ? 0.28 : pulse;
+      if (g.userData.label) { g.userData.label.material.opacity = Math.max(0, Math.min(1, (egyptZ + 0.6 - camera.position.z))); }
+    });
     renderer.render(scene, camera);
   }
 
