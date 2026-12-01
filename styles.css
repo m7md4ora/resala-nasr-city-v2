@@ -676,3 +676,6 @@ footer.site :focus-visible,.join :focus-visible,.pv-dark :focus-visible,.nc-band
 .social .soon svg{width:18px;height:18px;fill:var(--w)}
 /* final QA: red icon on pale red uses the dark red (6.4:1) */
 .stat:nth-child(2) .si{color:var(--red-d)}
+.f-g .f-title{color:var(--w);font-size:1rem;font-weight:800;margin-bottom:1rem}
+/* final QA: closed mobile menu must not be reachable by keyboard */
+@media(max-width:960px){.m-menu{visibility:hidden;transition:visibility 0s .36s}.m-menu.open{visibility:visible;transition-delay:0s}}
