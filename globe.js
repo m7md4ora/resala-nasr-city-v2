@@ -6,7 +6,7 @@
   var ov = null, built = false, renderer = null, scene = null, camera = null, raf = 0;
   var globeGroup = null, pointsGroup = null, raycaster = null, pointer = null;
   var markers = [], introT = 0, reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var targetZ = 6.0, fullZ = 3.4, egyptZ = 2.0, focused = false, focusedIdx = -1, dragging = false, idleT = 0, rotYT = 0, rotXT = 0.35, introPhase = 0;
+  var targetZ = 6.0, fullZ = 3.4, egyptZ = 1.6, focused = false, focusedIdx = -1, dragging = false, idleT = 0, rotYT = 0, rotXT = 0.35, introPhase = 0;
   var TEX = 'https://unpkg.com/three-globe@2.31.1/example/img/';
 
   function loadScript(src, cb) {
@@ -138,7 +138,7 @@
     pointsGroup = new THREE.Group(); globeGroup.add(pointsGroup);
     (window.GLOBE_PLACES || []).forEach(function (p, idx) {
       var g = new THREE.Group();
-      var sLat = 28.5 + (p.lat - 28.5) * 1.7, sLng = 31.3 + (p.lng - 31.3) * 1.7;
+      var sLat = 28.5 + (p.lat - 28.5) * 3.0, sLng = 31.3 + (p.lng - 31.3) * 3.0;
       var pos = llToV3(sLat, sLng, 1.01);
       p._lat = sLat;
       g.position.copy(pos);
@@ -152,11 +152,16 @@
       var cv = document.createElement('canvas'); cv.width = 256; cv.height = 80;
       var cx = cv.getContext('2d');
       cx.font = '700 46px Cairo, Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-      cx.shadowColor = 'rgba(0,0,0,.8)'; cx.shadowBlur = 10; cx.fillStyle = '#ffffff';
+      var tw = cx.measureText(p.gov).width;
+      cx.fillStyle = 'rgba(6,17,34,.78)';
+      cx.beginPath();
+      if (cx.roundRect) cx.roundRect(128 - tw / 2 - 14, 14, tw + 28, 52, 26); else cx.rect(128 - tw / 2 - 14, 14, tw + 28, 52);
+      cx.fill();
+      cx.fillStyle = '#ffffff';
       cx.fillText(p.gov, 128, 42);
       var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: true }));
-      sp.scale.set(0.2, 0.062, 1);
-      sp.position.set(0, 0.06, 0);
+      sp.scale.set(0.064, 0.02, 1);
+      sp.position.set(0, 0.045, 0);
       sp.material.opacity = 0;
       g.add(sp);
       g.userData = { idx: idx, gov: p.gov, halo: halo, label: sp };
@@ -230,7 +235,7 @@
     var target = g.position.clone().normalize();
     rotYT = -Math.atan2(target.x, target.z);
     rotXT = Math.max(-0.6, Math.min(1.2, p._lat * Math.PI / 180 * 0.85));
-    targetZ = 1.6;
+    targetZ = 1.45;
   }
 
   function resetView() {
@@ -263,9 +268,9 @@
       globeGroup.rotation.x = rotXT;
       camera.position.z = targetZ;
     }
-    var pulse = 0.14 + Math.abs(Math.sin(Date.now() * 0.003)) * 0.1;
+    var pulse = 0.1 + Math.abs(Math.sin(Date.now() * 0.003)) * 0.08;
     markers.forEach(function (g) {
-      if (g.userData.halo) g.userData.halo.material.opacity = reduced ? 0.2 : pulse;
+      if (g.userData.halo) g.userData.halo.material.opacity = reduced ? 0.16 : pulse;
       if (g.userData.label) { g.userData.label.material.opacity += (((focusedIdx === g.userData.idx) ? 1 : 0) - g.userData.label.material.opacity) * 0.15; }
     });
     renderer.render(scene, camera);
