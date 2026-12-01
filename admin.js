@@ -104,8 +104,8 @@ function bindForm(){
   var prog=document.getElementById('f-prog');
   if(prog)prog.addEventListener('click',function(e){var c=e.target.closest('.f-chip');if(!c)return;prog.querySelectorAll('.f-chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');});
   var add=document.getElementById('ph-add'),file=document.getElementById('f-file');
-  add.addEventListener('click',function(){file.click();});
-  file.addEventListener('change',function(){addPhotos(file.files,false);file.value='';});
+  if(add&&file){add.addEventListener('click',function(){file.click();});
+    file.addEventListener('change',function(){addPhotos(file.files,false);file.value='';});}
   var sAdd=document.getElementById('stat-add'),sFile=document.getElementById('f-stat-file');
   if(sAdd){sAdd.addEventListener('click',function(){sFile.click();});
     sFile.addEventListener('change',function(){addPhotos(sFile.files,true);sFile.value='';});}
