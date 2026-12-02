@@ -1183,6 +1183,9 @@ html{overflow-x:clip}
 .fabx .fx-b{background:var(--blue);color:#fff}
 .fabx .fx-b:hover{background:var(--blue-d)}
 .fabx svg{width:19px;height:19px;stroke:currentColor;flex:none}
+.fabx{transition:transform .3s ease,opacity .3s ease}
+.fabx.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.fabx{transition:none}}
 @media(max-width:640px){.fabx{bottom:calc(10px + env(safe-area-inset-bottom));inset-inline-start:10px}.fabx a{height:44px;font-size:.82rem;padding:0 .85rem}.copy{padding-bottom:4.6rem}}
 
 /* full-width rotating news band */
