@@ -545,7 +545,8 @@ nav.links a.active{background:var(--blue-l);color:var(--blue)}
 footer.site{background:var(--blue-d)}
 footer.site::before{background:linear-gradient(90deg,var(--red) 0 24%,var(--blue-s) 24% 100%)}
 .f-g h4{font-weight:800}
-.f-g a{transition:color var(--t);display:inline-flex;align-items:center;min-height:44px;margin-block:-8px}
+.f-g a{transition:color var(--t)}
+.f-g ul a{display:inline-flex;align-items:center;min-height:44px;margin-block:-8px}
 .f-g a:hover{color:var(--w);text-decoration:underline;text-underline-offset:4px}
 .social a:hover{background:var(--blue-s)}
 .copy{padding-bottom:1.1rem}
