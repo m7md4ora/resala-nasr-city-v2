@@ -55,15 +55,16 @@
       rows = rows.slice(0, 5);
       if (!rows.length) return;
       ncard.textContent = '';
-      var items = rows.map(function (r) {
+      var items = rows.map(function (r, ix) {
         var a = el('a', 'nc-item');
         a.href = 'news.html';
         var im = new Image();
         var pid = driveId((r.photos || '').split(/[\s,;،]+/)[0]);
         im.src = pid ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(pid) + '&sz=w1200' : 'hero-team-1280.jpg';
         im.alt = r.title;
-        im.loading = 'lazy';
+        im.loading = ix === 0 ? 'eager' : 'lazy';
         im.decoding = 'async';
+        if (ix === 0) im.fetchPriority = 'high';
         var media = el('span', 'nc-media');
         media.appendChild(im);
         a.appendChild(media);

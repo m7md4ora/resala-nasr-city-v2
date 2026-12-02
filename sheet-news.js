@@ -58,9 +58,10 @@
     return p;
   }
   function demoTag() { return el('span', 'demo-tag', 'محتوى تجريبي'); }
-  function photo(id, alt) {
+  function photo(id, alt, first) {
     var i = el('img', 'cv-photo');
-    i.src = img(id, 900); i.alt = alt; i.loading = 'lazy'; i.decoding = 'async';
+    i.src = img(id, 900); i.alt = alt; i.loading = first ? 'eager' : 'lazy'; i.decoding = 'async';
+    if (first) i.fetchPriority = 'high';
     i.addEventListener('error', function () { i.classList.add('bad'); });
     return i;
   }
@@ -71,7 +72,7 @@
     var a = el('article', 'conv rv in' + ((photos.length > 1 || stat) ? ' has-media' : ''));
     a.setAttribute('data-cat', cat[0]);
     var th = el('div', 'thumb');
-    if (photos.length) { th.appendChild(photo(photos[0], r.title)); th.classList.add('real'); }
+    if (photos.length) { th.appendChild(photo(photos[0], r.title, n === 0)); th.classList.add('real'); }
     else th.appendChild(placeholder(n));
     if (r.demo) th.appendChild(demoTag());
     th.appendChild(el('span', 'date', d.label));
