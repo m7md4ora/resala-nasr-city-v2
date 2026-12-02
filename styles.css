@@ -338,7 +338,7 @@ footer.site::before{content:"";position:absolute;top:0;right:0;left:0;height:4px
 .chart h3{font-size:1.05rem;font-weight:800;color:var(--blue-d);margin-bottom:1.3rem}
 .bars{display:flex;align-items:flex-end;gap:1.4rem;height:210px;padding-top:1rem}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:.55rem;height:100%;justify-content:flex-end}
-.bar i{width:min(64px,80%);border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--blue-s),var(--blue));display:block;transition:height .9s cubic-bezier(.2,.7,.3,1);position:relative}
+.bar i{width:min(64px,80%);border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--blue-s),var(--blue));display:block;transition:height .45s cubic-bezier(.2,.7,.3,1);position:relative}
 .bar:last-child i{background:linear-gradient(180deg,var(--red),var(--red-d))}
 .bar b{font-size:.83rem;color:var(--muted-t);font-weight:700}
 .bar .val{position:absolute;top:-1.55rem;right:50%;transform:translateX(50%);font-size:.78rem;font-weight:800;color:var(--blue-d);white-space:nowrap}
@@ -347,7 +347,7 @@ footer.site::before{content:"";position:absolute;top:0;right:0;left:0;height:4px
 .hbar .row{display:flex;justify-content:space-between;font-size:.88rem;font-weight:700}
 .hbar .row span{color:var(--blue);font-weight:800}
 .hbar .track{height:10px;border-radius:99px;background:var(--blue-l);overflow:hidden}
-.hbar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--blue-s));width:0;transition:width 1s cubic-bezier(.2,.7,.3,1)}
+.hbar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--blue-s));width:0;transition:width .45s cubic-bezier(.2,.7,.3,1)}
 .hbar li:nth-child(2) .fill{background:linear-gradient(90deg,var(--red),var(--red))}
 .rep-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
 .rep{display:flex;gap:1rem;align-items:center;background:var(--w);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem;transition:transform var(--t),box-shadow var(--t)}
