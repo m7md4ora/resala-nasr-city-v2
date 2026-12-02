@@ -167,6 +167,23 @@
     grid.appendChild(main); grid.appendChild(side); detail.appendChild(grid);
   }
 
+  function renderEmpty(detail, msg) {
+    detail.textContent = '';
+    var card = el('div', 'cd-empty');
+    var ic = el('span', 'cd-empty-ic'); ic.setAttribute('aria-hidden', 'true');
+    ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2zM13 10h5l3 3v3h-8"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>';
+    card.appendChild(ic);
+    card.appendChild(el('h2', '', 'لم نجد هذه القافلة'));
+    card.appendChild(el('p', '', msg || 'اللينك غير مكتمل، أو القافلة غير معلنة حاليًا. تقدر تشوف كل القوافل القادمة من صفحة القوافل.'));
+    var cta = el('div', 'cta');
+    var a1 = el('a', 'btn btn-blue', 'كل القوافل القادمة'); a1.href = 'convoys.html';
+    var a2 = el('a', 'btn btn-ghost', 'الصفحة الرئيسية'); a2.href = 'index.html';
+    cta.appendChild(a1); cta.appendChild(a2);
+    card.appendChild(cta);
+    detail.appendChild(card);
+    var lead = document.getElementById('cd-lead'); if (lead) lead.textContent = '';
+    var crumb = document.getElementById('cd-crumb'); if (crumb) crumb.textContent = 'قافلة غير موجودة';
+  }
   var url = 'https://docs.google.com/spreadsheets/d/' + CFG.sheetId + '/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent(CFG.tab);
   var ctl = window.AbortController ? new AbortController() : null;
   var to = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
@@ -194,14 +211,15 @@
     }
     if (detail) {
       var id = (new URLSearchParams(location.search)).get('id') || '';
+      if (!id) { renderEmpty(detail); return; }
       var r = all.filter(function (x) { return x.id === id; })[0];
       if (r) renderDetail(r);
-      else { detail.textContent = ''; var p = el('p', 'cv-empty', 'لم نجد هذه القافلة. '); var a = el('a', '', 'شوف كل القوافل القادمة'); a.href = 'convoys.html'; p.appendChild(a); detail.appendChild(p); $('#cd-lead').textContent = ''; }
+      else renderEmpty(detail);
     }
   }).catch(function () {
     clearTimeout(to);
     var msg = 'تعذر تحميل مواعيد القوافل الآن. حاول مرة أخرى بعد قليل.';
     if (list) { list.textContent = ''; list.appendChild(el('p', 'cv-empty', msg)); }
-    if (detail) { detail.textContent = ''; detail.appendChild(el('p', 'cv-empty', msg)); }
+    if (detail) renderEmpty(detail, msg);
   });
 })();
