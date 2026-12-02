@@ -69,6 +69,19 @@ if('IntersectionObserver' in window&&!reduced){
   rv.forEach(function(el){io.observe(el)});
 }else{rv.forEach(function(el){el.classList.add('in')});}
 
+/* Round 3.1: html.js marker for CSS entrance animations (content stays visible if JS fails) */
+document.documentElement.classList.add('js');
+/* pause CSS animations while the tab is hidden */
+document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('paused',document.hidden);});
+/* footer reveal */
+var fsite=document.querySelector('footer.site');
+if(fsite){
+  if('IntersectionObserver' in window&&!reduced){
+    var iof=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('f-in');iof.unobserve(x.target);}});},{threshold:.05});
+    iof.observe(fsite);
+  }else{fsite.classList.add('f-in');}
+}
+
 /* count-up */
 function cnum(el){
   var t=parseFloat(el.getAttribute('data-count')),dec=el.getAttribute('data-dec')|0,suf=el.getAttribute('data-suf')||'',dur=1400,st=null;
