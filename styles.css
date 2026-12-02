@@ -1186,3 +1186,20 @@ html{overflow-x:clip}
 .fabx .fx-b:hover{background:var(--blue-d)}
 .fabx svg{width:19px;height:19px;stroke:currentColor;flex:none}
 @media(max-width:640px){.fabx{bottom:calc(10px + env(safe-area-inset-bottom));inset-inline-start:10px}.fabx a{height:44px;font-size:.82rem;padding:0 .85rem}.copy{padding-bottom:4.6rem}}
+
+/* hero rotating news card */
+.nc-view{position:absolute;inset:0}
+.nc-view>.nc-fallback{width:100%;height:100%;object-fit:cover;display:block}
+.nc-item{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.nc-item.on{opacity:1;visibility:visible}
+.nc-item img{width:100%;height:100%;object-fit:cover;display:block}
+.nc-item .nc-info{position:absolute;inset-inline:0;bottom:0;padding:2.4rem 1.2rem .95rem;background:linear-gradient(180deg,transparent,rgba(7,26,43,.84));color:#fff;display:flex;flex-direction:column;gap:.15rem}
+.nc-info b{font-size:1rem;font-weight:800;line-height:1.55}
+.nc-info .nc-cat{align-self:flex-start;background:var(--red);color:#fff;font-size:.68rem;font-weight:800;border-radius:99px;padding:.2rem .65rem;margin-bottom:.3rem}
+.nc-info .nc-date{font-size:.74rem;opacity:.85;font-weight:600}
+.nc-item .demo-tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(11,49,84,.75);color:#fff;font-size:.66rem;font-weight:800;padding:.22rem .6rem;border-radius:99px;z-index:2}
+@media(prefers-reduced-motion:reduce){.nc-item{transition:none}}
+
+/* branch overview team photo */
+.ov-photo{margin:0 auto 2.2rem;max-width:760px;border-radius:22px;overflow:hidden;box-shadow:var(--sh-lg)}
+.ov-photo img{width:100%;height:auto;display:block}
