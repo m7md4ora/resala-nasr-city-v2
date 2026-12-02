@@ -49,9 +49,10 @@ if(fab){
 var fabx=document.querySelector('.fabx');
 if(fabx){
   var fxLast=window.scrollY,fxFoot=false,fxTick=false;
+  fabx.classList.add('hide');
   var fxUpd=function(){
-    var y=window.scrollY,down=y>fxLast+4;fxLast=y;
-    fabx.classList.toggle('hide',(down&&y>220)||fxFoot||document.body.classList.contains('menu-open'));
+    var y=window.scrollY,up=y<fxLast-4;fxLast=y;
+    fabx.classList.toggle('hide',!(up&&y>140)||fxFoot||document.body.classList.contains('menu-open'));
   };
   window.addEventListener('scroll',function(){if(!fxTick){fxTick=true;requestAnimationFrame(function(){fxTick=false;fxUpd();});}},{passive:true});
   if('IntersectionObserver' in window&&ftr){new IntersectionObserver(function(en){fxFoot=en[0].isIntersecting;fxUpd();},{rootMargin:'0px 0px 80px 0px'}).observe(ftr);}
