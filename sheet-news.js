@@ -188,20 +188,13 @@
       photos.slice(1).forEach(function (id) { g.appendChild(photo(id, r.title)); });
       gb.appendChild(g); detailBox.appendChild(gb);
     }
-    /* related */
-    var rel = rows.filter(function (x) { return x !== r; }).slice(0, 3);
-    if (rel.length) {
-      var rb = block('أخبار مرتبطة');
-      var rg = el('div', 'news-g');
-      rel.forEach(function (x, i) { rg.appendChild(card(x, i)); });
-      rb.appendChild(rg); detailBox.appendChild(rb);
-    }
-    /* back nav */
+    /* end of article: divider + back nav (no related items — each story stands alone) */
+    var hr = el('hr', 'nd-end');
+    detailBox.appendChild(hr);
     var nav = el('div', 'nd-nav');
-    var b1 = el('a', 'btn btn-ghost'); b1.href = 'news.html'; b1.textContent = 'كل الأخبار';
-    var b2 = el('a', 'btn btn-ghost'); b2.href = 'convoys.html'; b2.textContent = 'قوافلنا القادمة';
-    var b3 = el('a', 'btn btn-blue'); b3.href = 'index.html'; b3.textContent = 'الرئيسية';
-    nav.appendChild(b1); nav.appendChild(b2); nav.appendChild(b3);
+    var b1 = el('a', 'btn btn-blue'); b1.href = 'news.html'; b1.textContent = 'الرجوع إلى الأخبار';
+    var b2 = el('a', 'nd-home'); b2.href = 'index.html'; b2.textContent = 'العودة للرئيسية';
+    nav.appendChild(b1); nav.appendChild(b2);
     detailBox.appendChild(nav);
   }
 

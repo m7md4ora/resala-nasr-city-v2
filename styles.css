@@ -1381,5 +1381,9 @@ html.js .fsl-slide.on .fsl-ov>*:nth-child(5){animation-delay:.28s}
 .nd-specs{display:flex;flex-wrap:wrap;gap:.5rem}
 .nd-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.7rem}
 .nd-photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
-.nd-nav{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
 @media(max-width:640px){.fsl-track,.fsl{min-height:340px}.fsl-ov{padding:1.4rem 3.6rem}}
+
+.nd-end{border:0;border-top:2px solid var(--bd,#e2e8f0);margin:1.8rem 0 0}
+.nd-nav{display:flex;flex-direction:column;align-items:center;gap:.9rem;margin-top:1.4rem}
+.nd-nav .btn-blue{min-width:220px;justify-content:center}
+.nd-home{color:var(--blue,#0b6e8a);font-weight:700;text-decoration:underline;font-size:.95rem}
