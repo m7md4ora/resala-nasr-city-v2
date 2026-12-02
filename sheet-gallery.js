@@ -65,7 +65,10 @@
       rows.sort(function (a, b) { return dateKey(b.date) - dateKey(a.date); });
       var items = [];
       rows.forEach(function (r) {
-        ids(r.photos).forEach(function (id) { items.push({ id: id, title: r.title, cat: CAT[r.cat] || 'gaith', demo: r.demo }); });
+        var ck = 'gaith';
+        if (r.cat.indexOf('غراس') === 0) ck = 'gharas';
+        else if (r.cat.indexOf('جوار') === 0) ck = 'gewar';
+        ids(r.photos).forEach(function (id) { items.push({ id: id, title: r.title, cat: ck, demo: r.demo }); });
       });
       box.textContent = '';
       if (!items.length) {
