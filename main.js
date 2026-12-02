@@ -118,6 +118,10 @@ document.addEventListener('click',function(e){
   var big=lb.querySelector('.lb-in .ph');
   big.className='ph '+ (ph?ph.className.replace('ph','').trim():'');
   big.innerHTML=ph?ph.innerHTML:'';
+  var im=big.querySelector('img.gal-img');
+  if(im&&im.getAttribute('data-full'))im.src=im.getAttribute('data-full');
+  var dt=lb.querySelector('.lb-cap b');
+  if(dt)dt.style.display=g.querySelector('.demo-tag')?'':'none';
   lb.querySelector('.lb-cap span').textContent=cap;
   lbFrom=g;lb.classList.add('open');document.body.style.overflow='hidden';var cb=lb.querySelector('.lb-x');if(cb)cb.focus();
 });

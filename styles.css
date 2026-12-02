@@ -262,6 +262,7 @@ section{padding:4.6rem 0}
 .lightbox .lb-in{width:min(860px,100%);border-radius:20px;overflow:hidden;transform:scale(.94);transition:transform .34s cubic-bezier(.2,.7,.3,1)}
 .lightbox.open .lb-in{transform:scale(1)}
 .lightbox .lb-in .ph{aspect-ratio:16/9}
+.lightbox .lb-in .ph .ph-img{object-fit:contain;background:var(--blue-d)}
 .lightbox .lb-cap{background:var(--blue-d);color:var(--on-d);padding:.9rem 1.3rem;font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .lightbox .lb-x{position:absolute;top:18px;left:18px;width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:var(--w);font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
 .lightbox .lb-x:hover{background:rgba(255,255,255,.26)}
