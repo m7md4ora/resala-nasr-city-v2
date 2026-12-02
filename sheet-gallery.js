@@ -108,6 +108,16 @@
       setNote('تعذر تحميل الصور الآن. حاول لاحقًا.');
     });
   }
+  /* show a note when a category filter has no photos */
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('[data-group="gal"] [data-filter]');
+    if (!c) return;
+    setTimeout(function () {
+      var vis = 0;
+      box.querySelectorAll('.gal-i').forEach(function (g) { if (!g.classList.contains('hide') && g.style.display !== 'none') vis++; });
+      if (!vis && box.querySelector('.gal-i')) setNote('لا توجد صور منشورة في هذا التصنيف حاليًا.');
+    }, 0);
+  });
   load();
   setInterval(function () { if (!document.hidden) load(); }, 120000);
 })();
