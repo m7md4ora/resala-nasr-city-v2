@@ -76,7 +76,7 @@
     /* --- latest 3 news (excluding those in slider to avoid repetition) --- */
     if (latest) {
       var rest = rows.slice(feats.length).slice(0,3);
-      var grid = latest.querySelector('.news-g');
+      var grid = latest;
       grid.textContent='';
       rest.forEach(function(r){
         var a = el('a','news-c rv in'); a.href = detailUrl(r);
