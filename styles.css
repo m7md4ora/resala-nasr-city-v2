@@ -420,7 +420,7 @@ footer.site::before{content:"";position:absolute;top:0;right:0;left:0;height:4px
 @media(max-width:860px){.tst-g{grid-template-columns:1fr}}
 
 /* reveal motion */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
 @media(prefers-reduced-motion:reduce){
