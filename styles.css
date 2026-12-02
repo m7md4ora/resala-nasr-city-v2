@@ -673,7 +673,7 @@ footer.site::before{background:linear-gradient(90deg,var(--red) 0 24%,var(--blue
 /* final QA: focus ring on dark surfaces uses white (13:1 on #0B3154) */
 footer.site :focus-visible,.join :focus-visible,.pv-dark :focus-visible,.nc-band :focus-visible,.ribbon :focus-visible,.pv-blue :focus-visible{outline-color:var(--w);box-shadow:none}
 /* final QA: decorative social icons that have no page yet are not links */
-.social .soon{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;opacity:.55;cursor:default}
+.social .soon{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;opacity:.55;cursor:default}
 .social .soon svg{width:18px;height:18px;fill:var(--w)}
 /* final QA: red icon on pale red uses the dark red (6.4:1) */
 .stat:nth-child(2) .si{color:var(--red-d)}
