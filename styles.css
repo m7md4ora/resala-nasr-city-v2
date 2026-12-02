@@ -91,6 +91,7 @@ nav.links a.active{color:var(--blue)}
 .p-hero .deco2{position:absolute;width:220px;height:220px;border-radius:40px;background:radial-gradient(circle,rgba(217,35,50,.10),transparent 65%);bottom:-120px;right:-60px;transform:rotate(20deg)}
 .crumb{font-size:.83rem;color:var(--muted-t);font-weight:600;margin-bottom:.7rem}
 .crumb a{color:var(--blue);font-weight:700}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;margin-block:-10px}
 .crumb span{margin-inline:.35rem;color:var(--line-2)}
 .p-hero h1{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;color:var(--blue-d);line-height:1.35}
 .p-hero p.lead{color:var(--muted-t);font-size:1.06rem;max-width:640px;margin-top:.6rem}
